@@ -17,22 +17,70 @@ function sourceLinks(name){
   ].forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=label;$("sources").append(a);});
 }
 async function lookup(name){
-  showMessage("Vyhľadávam…"); $("result").classList.add("hidden");
-  try{
-    const url=`https://sk.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${enc(name+" minerál")}&gsrlimit=5&prop=extracts|pageimages&exintro=1&explaintext=1&exchars=1300&piprop=thumbnail&pithumbsize=300&format=json&origin=*`;
-    let data=await fetch(url).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();});
-    let pages=Object.values(data.query?.pages||{});
-    if(!pages.length){
-      const fallback=`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${enc(name+" mineral")}&gsrlimit=5&prop=extracts&exintro=1&explaintext=1&exchars=1300&format=json&origin=*`;
-      data=await fetch(fallback).then(r=>r.json()); pages=Object.values(data.query?.pages||{});
+  showMessage("Vyhľadávam presný názov minerálu…");
+  $("result").classList.add("hidden");
+
+  const aliases = {
+    "alofan": "Allophane",
+    "allophane": "Allophane",
+    "allofan": "Allophane"
+  };
+
+  const canonical = aliases[name.trim().toLowerCase()] || name.trim();
+
+  try {
+    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${enc(canonical)}&prop=extracts&exintro=1&explaintext=1&exchars=1300&format=json&origin=*`;
+
+    const response = await fetch(url);
+
+    if(!response.ok){
+      throw Error("HTTP " + response.status);
     }
-    if(!pages.length) throw Error("Nenašiel sa vhodný článok.");
-    const p=pages.sort((a,b)=>(b.extract||"").length-(a.extract||"").length)[0];
-    current={entered:name,canonical:p.title,strunz:"",note:p.extract||"Opis nie je dostupný.",formula:""};
-    render(current); showMessage("Našiel sa informačný článok. Klasifikáciu over v odborných zdrojoch.");
-  }catch(e){
-    current={entered:name,canonical:name,strunz:"",note:"Automatické vyhľadanie opisu sa nepodarilo. Použi odborné odkazy nižšie alebo údaje doplň ručne.",formula:""};
-    render(current);showMessage("Online vyhľadávanie sa nepodarilo: "+e.message,true);
+
+    const data = await response.json();
+    const pages = Object.values(data.query?.pages || {});
+
+    const page = pages.find(p => !p.missing);
+
+    if(!page){
+      current = {
+        entered: name,
+        canonical: canonical,
+        strunz: "",
+        note: "Presný článok sa nenašiel. Identifikácia minerálu nie je potvrdená.",
+        formula: ""
+      };
+
+      render(current);
+      showMessage("Minerál sa nepodarilo jednoznačne overiť.", true);
+      return;
+    }
+
+    current = {
+      entered: name,
+      canonical: canonical,
+      strunz: "",
+      note: page.extract || "Opis nie je dostupný.",
+      formula: ""
+    };
+
+    render(current);
+
+    showMessage(
+      "Názov bol vyhľadaný. Mineralogické údaje a Strunzovu klasifikáciu treba ešte overiť v odbornom zdroji."
+    );
+
+  } catch(error) {
+    current = {
+      entered: name,
+      canonical: canonical,
+      strunz: "",
+      note: "Online vyhľadávanie sa nepodarilo. Údaje treba overiť v odbornom zdroji.",
+      formula: ""
+    };
+
+    render(current);
+    showMessage("Chyba vyhľadávania: " + error.message, true);
   }
 }
 function render(item){
