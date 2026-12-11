@@ -1,1 +1,34 @@
 
+{
+  "database_name": "MineralClass",
+  "database_version": "1.0",
+  "last_updated": "2026-12-11",
+  "minerals": [
+    {
+      "id": "MIN000001",
+      "name": "Allophane",
+      "names": {
+        "sk": ["Alofán"],
+        "cs": ["Allofan"],
+        "de": ["Allophan"],
+        "en": ["Allophane"]
+      },
+      "strunz": {
+        "class": "9",
+        "class_name": "Silikáty a germanáty",
+        "code": "9.ED.20",
+        "verified": false
+      },
+      "chemical_formula": null,
+      "description": null,
+      "synonyms": [],
+      "sources": [],
+      "verification": {
+        "status": "pending",
+        "verified_date": null,
+        "notes": "Čaká na odborné overenie."
+      }
+    }
+  ]
+}
+
