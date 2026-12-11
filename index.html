@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d35">
+  <meta name="description" content="Pomôcka na vyhľadávanie a klasifikáciu nerastov podľa Strunza.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>MineralClass</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="42" height="42"><div><h1>MineralClass</h1><p>Mineralogický klasifikátor</p></div></div>
+    <span id="online" class="status">Online</span>
+  </header>
+  <main>
+    <section class="search panel">
+      <label for="mineralName">Názov nerastu</label>
+      <form id="searchForm">
+        <input id="mineralName" type="search" placeholder="Napr. Alofán, malachit, torbernit…" autocomplete="off" required>
+        <button type="submit">Vyhľadať</button>
+      </form>
+      <p class="hint">Môžeš zadať slovenský, český, nemecký alebo anglický názov.</p>
+    </section>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <section id="result" class="panel hidden">
+      <div class="result-head"><div><span class="eyebrow">Výsledok vyhľadávania</span><h2 id="canonical">—</h2></div><button id="saveBtn" class="secondary" type="button">☆ Uložiť</button></div>
+      <div class="field"><span class="field-label">Zadaný názov</span><p id="entered">—</p></div>
+      <div class="field"><span class="field-label">Trieda podľa Strunza</span><p id="strunz">Nenašla sa spoľahlivo overená hodnota. Pozri odborné zdroje nižšie.</p></div>
+      <div class="field"><span class="field-label">Poznámka / charakteristika</span><p id="note">—</p></div>
+      <div class="field"><span class="field-label">Chemický vzorec</span><p id="formula">Nie je automaticky overený.</p></div>
+      <div class="notice">Upozornenie: názov a stručný opis pochádzajú z Wikipédie. Strunzovo zaradenie a chemický vzorec aplikácia nevymýšľa — zobrazí ich až po doplnení alebo overení v odbornom zdroji.</div>
+      <h3>Odborné zdroje na overenie</h3>
+      <div id="sources" class="sources"></div>
+      <details>
+        <summary>Doplniť alebo opraviť údaje</summary>
+        <form id="editForm" class="edit-form">
+          <label>Správny názov<input id="editCanonical"></label>
+          <label>Strunzova klasifikácia<input id="editStrunz" placeholder="Napr. 9.ED.20 – Silikáty"></label>
+          <label>Poznámka<textarea id="editNote" rows="3"></textarea></label>
+          <label>Chemický vzorec<input id="editFormula"></label>
+          <button type="submit">Uložiť moje údaje</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Moje uložené nerasty</h2><button id="clearSaved" class="text-btn" type="button">Vymazať zoznam</button></div>
+      <div id="savedList" class="saved-list"><p class="muted">Zatiaľ nemáš uložené žiadne nerasty.</p></div>
+    </section>
+    <p class="foot">MineralClass · Pomôcka pre súkromnú mineralogickú zbierku</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
