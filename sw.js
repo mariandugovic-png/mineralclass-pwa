@@ -1,4 +1,7 @@
-const CACHE = "mineralclass-v3";
+// Pri každej zmene súborov aplikácie zvýš číslo verzie.
+// Používateľská zbierka je v localStorage a tento súbor sa jej nedotýka.
+const PREFIX = "mineralclass-";
+const CACHE = PREFIX + "v4";
 
 const CORE = [
   "./",
@@ -13,9 +16,17 @@ const CORE = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(CORE))
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const cache = await caches.open(CACHE);
+    // "reload" obíde medzipamäť prehliadača, aby sa neuložili staré súbory.
+    await cache.addAll(CORE.map(url => new Request(url, { cache: "reload" })));
+
+    // Verzie 1 – 3 nemajú tlačidlo na aktualizáciu, preto sa prevezmú hneď.
+    if (keys.some(key => /^mineralclass-v[123]$/.test(key))) {
+      await self.skipWaiting();
+    }
+  })());
 });
 
 self.addEventListener("activate", event => {
@@ -23,29 +34,36 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key !== CACHE)
+          .filter(key => key.startsWith(PREFIX) && key !== CACHE)
           .map(key => caches.delete(key))
       )
     )
   );
 });
 
+self.addEventListener("message", event => {
+  if (event.data === "activate-update") self.skipWaiting();
+});
+
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
+  // Cudzie stránky (Wikipédia) idú vždy priamo na internet a neukladajú sa.
+  if (request.method !== "GET" ||
+      new URL(request.url).origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(event.request).then(hit => {
-      if (hit) return hit;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(request, { ignoreSearch: request.mode === "navigate" });
+    if (hit) return hit;
 
-      return fetch(event.request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache =>
-            cache.put(event.request, copy)
-          );
-          return response;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
-  );
+    try {
+      return await fetch(request);
+    } catch (error) {
+      if (request.mode === "navigate") {
+        const page = await cache.match("./index.html");
+        if (page) return page;
+      }
+      throw error;
+    }
+  })());
 });

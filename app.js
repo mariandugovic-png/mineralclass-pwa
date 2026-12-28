@@ -1,23 +1,49 @@
+"use strict";
+
+/* MineralClass 1.1.0
+ *
+ * ULOŽENÉ ÚDAJE V ZARIADENÍ (localStorage)
+ *  mineralclass-saved-v1       pôvodný zoznam zo staršej verzie. Táto verzia ho
+ *                              iba číta, nikdy ho nemení ani nemaže.
+ *  mineralclass-saved-v1-seen  kópia pôvodného zoznamu, ktorá už bola prevzatá
+ *  mineralclass-collection-v2  aktuálna zbierka
+ *  mineralclass-undo           stav zbierky pred posledným mazaním alebo importom
+ *  mineralclass-last-export    dátum poslednej vytvorenej zálohy
+ */
+
+const APP_VERSION = "1.1.0";
+const KEY_V1 = "mineralclass-saved-v1";
+const KEY_V1_SEEN = "mineralclass-saved-v1-seen";
+const KEY = "mineralclass-collection-v2";
+const KEY_UNDO = "mineralclass-undo";
+const KEY_EXPORT = "mineralclass-last-export";
+
+const SCHEMA_VERSION = 2;
+const BACKUP_TYPE = "mineralclass-backup";
+const BACKUP_VERSION = 1;
+const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
+const MAX_TEXT = 20000;
+const WIKI_TIMEOUT_MS = 12000;
+const WIKI_PREFIX = "https://en.wikipedia.org/";
 
 const $ = id => document.getElementById(id);
 
-let current = null;
-let mineralDatabase = null;
+let current = null;          // práve zobrazený výsledok
+let mineralDatabase = null;  // odborná databáza (minerals.json)
+let lookupNumber = 0;        // aby starší pomalý výsledok neprepísal novší
 
-const KEY = "mineralclass-saved-v1";
+/* ---------- Pomocné funkcie ---------- */
 
-const saved = () => {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
+const enc = s => encodeURIComponent(String(s).trim());
 
-const store = items =>
-  localStorage.setItem(KEY, JSON.stringify(items));
+const text = value =>
+  typeof value === "string" ? value.slice(0, MAX_TEXT) : "";
 
-const enc = s => encodeURIComponent(s.trim());
+const now = () => new Date().toISOString();
+
+const newId = () =>
+  globalThis.crypto?.randomUUID?.() ||
+  "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
 
 function normalizeName(s) {
   return String(s || "")
@@ -28,73 +54,309 @@ function normalizeName(s) {
     .replace(/\s+/g, " ");
 }
 
+function formatDate(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("sk-SK");
+}
+
 function showMessage(msg, error = false) {
   $("message").textContent = msg;
   $("message").style.color = error ? "#a33" : "#66736d";
 }
+
+/* ---------- Odborná databáza ---------- */
 
 async function loadDatabase() {
   if (mineralDatabase) return mineralDatabase;
 
   try {
     const response = await fetch("./minerals.json");
-
-    if (!response.ok) {
-      throw Error("HTTP " + response.status);
-    }
+    if (!response.ok) throw Error("HTTP " + response.status);
 
     const data = await response.json();
-
     if (!Array.isArray(data.minerals)) {
       throw Error("Nesprávna štruktúra databázy.");
     }
 
     mineralDatabase = data.minerals;
     return mineralDatabase;
-
   } catch (error) {
     console.warn("Vlastná databáza nie je dostupná:", error);
     return [];
   }
 }
 
-async function findInDatabase(name) {
-  const minerals = await loadDatabase();
-  const search = normalizeName(name);
+const mineralNames = mineral => [
+  mineral.name,
+  ...(mineral.synonyms || []),
+  ...Object.values(mineral.names || {}).flat()
+].map(normalizeName).filter(Boolean);
 
-  return minerals.find(mineral => {
-    const names = [
-      mineral.name,
-      ...(mineral.synonyms || []),
-      ...Object.values(mineral.names || {}).flat()
-    ];
+const findByName = (minerals, name) =>
+  minerals.find(m => mineralNames(m).includes(normalizeName(name))) || null;
 
-    return names.some(item => normalizeName(item) === search);
-  }) || null;
+const findById = id =>
+  (mineralDatabase || []).find(m => m.id === id) || null;
+
+/* ---------- Záznamy zbierky ----------
+ * Záznam oddeľuje údaje používateľa (user) od informácií z vyhľadávania (info).
+ * Odborné údaje sa do zbierky nekopírujú, čítajú sa z databázy podľa databaseId.
+ */
+
+function makeRecord(data) {
+  const user = data.user || {};
+  const info = data.info || {};
+  const url = text(info.sourceUrl);
+
+  const entered = (Array.isArray(data.entered) ? data.entered : [])
+    .map(x => text(x).trim())
+    .filter(Boolean);
+
+  return {
+    uid: text(data.uid) || newId(),
+    databaseId: text(data.databaseId) || null,
+    name: text(data.name).trim() || entered[0] || "Bez názvu",
+    entered,
+    user: {
+      name: text(user.name),
+      strunz: text(user.strunz),
+      note: text(user.note),
+      formula: text(user.formula)
+    },
+    info: {
+      kind: info.kind === "candidate" ? "candidate" : "own",
+      description: text(info.description),
+      sourceTitle: text(info.sourceTitle),
+      // Zo zálohy sa prijme iba odkaz na Wikipédiu, nič iné.
+      sourceUrl: url.startsWith(WIKI_PREFIX) ? url : ""
+    },
+    legacyNote: data.legacyNote === true,
+    addedAt: text(data.addedAt) || null,
+    updatedAt: text(data.updatedAt) || null
+  };
 }
 
-function sourceLinks(name) {
-  const q = enc(name);
-  $("sources").innerHTML = "";
-
-  [
-    ["Mindat", `https://www.mindat.org/search.php?search=${q}`],
-    ["Webmineral", `https://webmineral.com/search.shtml?search=${q}`],
-    ["Mineralienatlas", `https://www.mineralienatlas.de/lexikon/index.php/MineralData?mineral=${q}`],
-    ["Google Scholar", `https://scholar.google.com/scholar?q=${q}+mineral+Strunz`]
-  ].forEach(([label, url]) => {
-    const a = document.createElement("a");
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = label;
-    $("sources").append(a);
-  });
+// Zlúči texty tak, aby sa nič nestratilo a nič sa neopakovalo.
+function mergeText(mine, other) {
+  if (!other.trim()) return mine;
+  if (!mine.trim()) return other;
+  const lines = new Set(mine.split("\n").map(x => x.trim()));
+  const known = other.split("\n").every(x => lines.has(x.trim()));
+  return known ? mine : mine + "\n" + other;
 }
 
-function databaseResult(mineral, entered) {
+function mergeRecords(a, b) {
+  const merged = makeRecord(a);
+
+  for (const item of b.entered) {
+    if (!merged.entered.some(x => normalizeName(x) === normalizeName(item))) {
+      merged.entered.push(item);
+    }
+  }
+
+  merged.user.note = mergeText(a.user.note, b.user.note);
+
+  // Pri dvoch rozdielnych hodnotách ostane prvá, druhá sa zapíše do poznámky.
+  for (const [field, label] of [
+    ["name", "názov"], ["strunz", "Strunz"], ["formula", "vzorec"]
+  ]) {
+    const mine = a.user[field];
+    const other = b.user[field];
+    if (!mine) merged.user[field] = other;
+    else if (other && other !== mine) {
+      merged.user.note = mergeText(
+        merged.user.note, `Ďalšia uložená hodnota (${label}): ${other}`
+      );
+    }
+  }
+
+  merged.databaseId = a.databaseId || b.databaseId;
+  merged.legacyNote = a.legacyNote || b.legacyNote;
+  if (!a.info.description && b.info.description) merged.info = { ...b.info };
+
+  const dates = [a.addedAt, b.addedAt].filter(Boolean).sort();
+  merged.addedAt = dates[0] || null;
+  return merged;
+}
+
+// Priradí záznamy k minerálom databázy (Alofán = Allophane = MIN000001).
+function linkRecord(record, minerals) {
+  if (record.databaseId) return record;
+
+  const mineral = [record.name, ...record.entered]
+    .map(name => findByName(minerals, name))
+    .find(Boolean);
+  if (!mineral) return record;
+
+  const linked = makeRecord(record);
+  linked.databaseId = mineral.id;
+  if (!linked.user.name && !mineralNames(mineral).includes(normalizeName(record.name))) {
+    linked.user.name = record.name;
+  }
+  linked.name = mineral.name;
+  return linked;
+}
+
+function sameRecord(a, b) {
+  if (a.uid === b.uid) return true;
+  if (a.databaseId || b.databaseId) return a.databaseId === b.databaseId;
+  const names = a.entered.map(normalizeName);
+  return b.entered.some(x => names.includes(normalizeName(x)));
+}
+
+// Pridá záznamy k existujúcim. Nikdy nič neodstráni.
+function combine(existing, incoming, minerals) {
+  const result = [];
+  const stats = { added: 0, merged: 0, unchanged: 0 };
+
+  const put = (item, count) => {
+    const record = linkRecord(item, minerals);
+    const index = result.findIndex(x => sameRecord(x, record));
+    if (index < 0) {
+      result.push(record);
+      if (count) stats.added++;
+      return;
+    }
+    const merged = mergeRecords(result[index], record);
+    const changed = JSON.stringify(merged) !== JSON.stringify(result[index]);
+    result[index] = merged;
+    if (count) changed ? stats.merged++ : stats.unchanged++;
+  };
+
+  existing.forEach(item => put(item, false));
+  incoming.forEach(item => put(item, true));
+  return { records: result, stats };
+}
+
+/* ---------- Čítanie a zápis zbierky ---------- */
+
+function readCollection() {
+  const raw = localStorage.getItem(KEY);
+  if (raw === null) return { ok: true, records: [] };
+
+  try {
+    const data = JSON.parse(raw);
+    if (data?.schemaVersion !== SCHEMA_VERSION || !Array.isArray(data.records)) {
+      throw Error("Neznáma štruktúra zbierky.");
+    }
+    return {
+      ok: true,
+      records: data.records.filter(x => x && typeof x === "object").map(makeRecord)
+    };
+  } catch (error) {
+    console.error("Zbierka sa nedá prečítať:", error);
+    return { ok: false, records: [], raw };
+  }
+}
+
+const records = () => readCollection().records;
+
+function setItemChecked(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    throw Error("V zariadení nie je dosť miesta alebo je ukladanie zakázané.");
+  }
+  if (localStorage.getItem(key) !== value) {
+    throw Error("Zápis sa nepodarilo overiť.");
+  }
+}
+
+function writeCollection(items) {
+  // Nečitateľnú zbierku nikdy neprepíš bez odloženia jej pôvodného obsahu.
+  const state = readCollection();
+  if (!state.ok) setItemChecked(KEY + "-poskodena-" + Date.now(), state.raw);
+
+  setItemChecked(KEY, JSON.stringify({
+    schemaVersion: SCHEMA_VERSION,
+    records: items
+  }));
+}
+
+function rememberForUndo(label) {
+  setItemChecked(KEY_UNDO, JSON.stringify({ at: now(), label, records: records() }));
+}
+
+// Spustí zmenu a zrozumiteľne ohlási, ak sa nepodarí uložiť.
+function guarded(action) {
+  try {
+    action();
+    return true;
+  } catch (error) {
+    showMessage("Zmena sa neuložila: " + error.message + " Doterajšie údaje ostali zachované.", true);
+    return false;
+  }
+}
+
+/* ---------- Prevzatie údajov zo staršej verzie ---------- */
+
+// Texty, ktoré do poznámky vkladala samotná aplikácia, nie používateľ.
+const OLD_APP_TEXTS = [
+  "",
+  "—",
+  "Opis nie je dostupný.",
+  "Opis zatiaľ nie je doplnený v našej databáze.",
+  "Presný článok sa nenašiel. Identifikácia minerálu nie je potvrdená.",
+  "Online vyhľadávanie sa nepodarilo. Údaje treba overiť v odbornom zdroji."
+];
+const OLD_APP_STRUNZ = "NEOVERENÉ – pracovný údaj: 9.ED.20 (Silikáty a germanáty)";
+const OLD_DB_NAME = "Allophane";
+
+function convertV1(items) {
+  return items
+    .filter(x => x && typeof x === "object" && !Array.isArray(x))
+    .map(item => {
+      const databaseId = text(item.databaseId) || null;
+      const canonical = text(item.canonical).trim();
+      const entered = text(item.entered).trim() || canonical;
+      const note = text(item.note);
+      const strunz = text(item.strunz);
+      const ownNote = OLD_APP_TEXTS.includes(note.trim()) ? "" : note;
+
+      return makeRecord({
+        databaseId,
+        name: databaseId ? OLD_DB_NAME : canonical || entered,
+        entered: [entered],
+        user: {
+          name: databaseId && canonical !== OLD_DB_NAME ? canonical : "",
+          strunz: strunz === OLD_APP_STRUNZ ? "" : strunz,
+          note: ownNote,
+          formula: text(item.formula)
+        },
+        // Stará verzia miešala text z Wikipédie s poznámkou. Pri záznamoch mimo
+        // databázy sa to nedá rozlíšiť, preto sa text zachová a označí.
+        legacyNote: !databaseId && ownNote !== ""
+      });
+    });
+}
+
+function migrateV1(minerals) {
+  const raw = localStorage.getItem(KEY_V1);
+  if (raw === null || raw === localStorage.getItem(KEY_V1_SEEN)) return;
+
+  let items;
+  try {
+    items = JSON.parse(raw);
+  } catch {
+    items = undefined;
+  }
+  if (items === null) return;
+  if (!Array.isArray(items)) {
+    throw Error("Pôvodný zoznam sa nedá prečítať. Nič sa nezmazalo; vytvor zálohu, obsahuje aj pôvodný obsah.");
+  }
+
+  const state = readCollection();
+  if (!state.ok) return;
+
+  const { records: merged } = combine(state.records, convertV1(items), minerals);
+  if (merged.length) writeCollection(merged);
+  setItemChecked(KEY_V1_SEEN, raw);
+}
+
+/* ---------- Výsledky vyhľadávania ---------- */
+
+function databaseView(mineral, entered) {
   const strunz = mineral.strunz || {};
-
   let strunzText = "";
 
   if (strunz.verified === true) {
@@ -103,172 +365,498 @@ function databaseResult(mineral, entered) {
       strunz.code || ""
     ].filter(Boolean).join(" | ");
   } else if (strunz.code) {
-    strunzText =
-      "NEOVERENÉ – pracovný údaj: " +
-      strunz.code +
+    strunzText = "NEOVERENÉ – pracovný údaj: " + strunz.code +
       (strunz.class_name ? " (" + strunz.class_name + ")" : "");
   }
 
   return {
+    kind: "database",
     databaseId: mineral.id,
-    entered: entered,
-    canonical: mineral.name,
+    entered,
+    name: mineral.name,
     strunz: strunzText,
-    note: mineral.description || "Opis zatiaľ nie je doplnený v našej databáze.",
+    description: mineral.description || "",
     formula: mineral.chemical_formula || "",
-    verification: mineral.verification?.status || "pending",
-    fromDatabase: true
+    verified: mineral.verification?.status === "verified",
+    sources: (mineral.sources || [])
+      .map(s => typeof s === "string" ? s : s?.name || s?.title || "")
+      .filter(Boolean)
   };
 }
 
-async function lookup(name) {
-  showMessage("Prehľadávam vlastnú mineralogickú databázu…");
+const plainView = (kind, entered, extra = {}) => ({
+  kind, databaseId: null, entered, name: entered,
+  strunz: "", description: "", formula: "", ...extra
+});
+
+function recordView(record) {
+  const mineral = record.databaseId && findById(record.databaseId);
+  const entered = record.entered[0] || record.name;
+  if (mineral) return { ...databaseView(mineral, entered), uid: record.uid };
+
+  return {
+    ...plainView(record.info.kind, entered),
+    uid: record.uid,
+    databaseId: record.databaseId,
+    name: record.name,
+    description: record.info.description,
+    sourceTitle: record.info.sourceTitle,
+    sourceUrl: record.info.sourceUrl
+  };
+}
+
+function findRecord(view, items = records()) {
+  if (!view) return null;
+  if (view.uid) {
+    const byUid = items.find(x => x.uid === view.uid);
+    if (byUid) return byUid;
+  }
+  if (view.databaseId) {
+    return items.find(x => x.databaseId === view.databaseId) || null;
+  }
+  const entered = normalizeName(view.entered);
+  return items.find(x => !x.databaseId && (
+    x.entered.some(name => normalizeName(name) === entered) ||
+    (view.kind === "candidate" && x.info.kind === "candidate" &&
+      normalizeName(x.name) === normalizeName(view.name))
+  )) || null;
+}
+
+// Vráti { type: "mineral" | "other" | "ambiguous" | "missing", ... }
+async function askWikipedia(name) {
+  const url = WIKI_PREFIX + "w/api.php?action=query&redirects=1" +
+    `&titles=${enc(name)}` +
+    "&prop=extracts|templates|pageprops|info&inprop=url" +
+    "&exintro=1&explaintext=1&exchars=1200" +
+    "&tltemplates=Template:Infobox%20mineral&ppprop=disambiguation" +
+    "&format=json&formatversion=2&origin=*";
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), WIKI_TIMEOUT_MS);
+  let data;
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw Error("HTTP " + response.status);
+    data = await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+
+  const page = data?.query?.pages?.[0];
+  if (data?.error || !page) throw Error("Neočakávaná odpoveď.");
+  if (page.missing || page.invalid) return { type: "missing" };
+  if (page.pageprops && "disambiguation" in page.pageprops) {
+    return { type: "ambiguous", title: page.title };
+  }
+  // Za možný minerál sa považuje iba článok s mineralogickou tabuľkou.
+  if (!page.templates?.length) return { type: "other", title: page.title };
+
+  return {
+    type: "mineral",
+    title: page.title,
+    extract: text(page.extract),
+    url: text(page.fullurl).startsWith(WIKI_PREFIX) ? page.fullurl : ""
+  };
+}
+
+async function lookup(input) {
+  const name = input.trim();
+  const number = ++lookupNumber;
+  const show = (view, msg, error = false) => {
+    if (number !== lookupNumber) return;
+    current = view;
+    render();
+    showMessage(msg, error);
+  };
+
   $("result").classList.add("hidden");
+  current = null;
 
-  const localMineral = await findInDatabase(name);
+  if (name.length > 100 || /[|#<>[\]{}\u0000-\u001f]/.test(name)) {
+    showMessage("Názov obsahuje nepovolené znaky alebo je príliš dlhý.", true);
+    return;
+  }
 
-  if (localMineral) {
-    current = databaseResult(localMineral, name);
+  showMessage("Prehľadávam vlastnú mineralogickú databázu…");
+  const minerals = await loadDatabase();
+  if (number !== lookupNumber) return;
 
-    render(current);
+  const mineral = findByName(minerals, name);
+  if (mineral) {
+    const view = databaseView(mineral, name);
+    show(view, view.verified
+      ? "Minerál bol nájdený vo vlastnej databáze. Údaje sú označené ako overené."
+      : "Minerál bol nájdený vo vlastnej databáze. Niektoré údaje ešte čakajú na odborné overenie.");
+    return;
+  }
 
-    const verified = localMineral.verification?.status === "verified";
+  const own = findRecord(plainView("own", name));
+  if (own) {
+    show({ ...recordView(own), entered: name },
+      "Tento názov máš vo svojej zbierke. V odbornej databáze zatiaľ nie je.");
+    return;
+  }
 
-    showMessage(
-      verified
-        ? "Minerál bol nájdený vo vlastnej databáze. Údaje sú označené ako overené."
-        : "Minerál bol nájdený vo vlastnej databáze. Niektoré údaje ešte čakajú na odborné overenie."
-    );
-
+  if (!navigator.onLine) {
+    show(plainView("unconfirmed", name),
+      `Si offline. „${name}“ nie je v databáze uloženej v zariadení. Po pripojení na internet to skús znova.`, true);
     return;
   }
 
   showMessage("Vo vlastnej databáze sa nenašiel. Skúšam Wikipédiu…");
 
-  const canonical = name.trim();
-
+  let found;
   try {
-    const url =
-      `https://en.wikipedia.org/w/api.php?action=query&titles=${enc(canonical)}&prop=extracts&exintro=1&explaintext=1&exchars=1300&format=json&origin=*`;
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-    const pages = Object.values(data.query?.pages || {});
-    const page = pages.find(p => !p.missing);
-
-    if (!page) {
-      current = {
-        entered: name,
-        canonical: canonical,
-        strunz: "",
-        note: "Presný článok sa nenašiel. Identifikácia minerálu nie je potvrdená.",
-        formula: ""
-      };
-
-      render(current);
-      showMessage("Minerál sa nepodarilo jednoznačne identifikovať.", true);
-      return;
-    }
-
-    current = {
-      entered: name,
-      canonical: canonical,
-      strunz: "",
-      note: page.extract || "Opis nie je dostupný.",
-      formula: "",
-      fromDatabase: false
-    };
-
-    render(current);
-
-    showMessage(
-      "Názov bol vyhľadaný na Wikipédii. Údaje treba overiť v odbornom zdroji."
-    );
-
+    found = await askWikipedia(name);
   } catch (error) {
-    current = {
-      entered: name,
-      canonical: canonical,
-      strunz: "",
-      note: "Online vyhľadávanie sa nepodarilo. Údaje treba overiť v odbornom zdroji.",
-      formula: ""
-    };
-
-    render(current);
-    showMessage("Chyba vyhľadávania: " + error.message, true);
-  }
-}
-
-function render(item) {
-  $("result").classList.remove("hidden");
-
-  $("canonical").textContent = item.canonical || item.entered;
-  $("entered").textContent = item.entered;
-  $("strunz").textContent =
-    item.strunz || "Nenašla sa spoľahlivo overená hodnota. Pozri odborné zdroje nižšie.";
-  $("note").textContent = item.note || "—";
-  $("formula").textContent = item.formula || "Nie je automaticky overený.";
-
-  $("editCanonical").value = item.canonical || "";
-  $("editStrunz").value = item.strunz || "";
-  $("editNote").value = item.note || "";
-  $("editFormula").value = item.formula || "";
-
-  $("saveBtn").textContent = saved().some(
-    x => normalizeName(x.entered) === normalizeName(item.entered)
-  ) ? "★ Uložené" : "☆ Uložiť";
-
-  sourceLinks(item.canonical || item.entered);
-}
-
-function renderSaved() {
-  const list = saved();
-  $("savedList").innerHTML = "";
-
-  if (!list.length) {
-    $("savedList").innerHTML =
-      '<p class="muted">Zatiaľ nemáš uložené žiadne nerasty.</p>';
+    console.warn("Wikipédia:", error);
+    show(plainView("unconfirmed", name), navigator.onLine
+      ? "Wikipédia teraz neodpovedá, názov sa preto nepodarilo overiť. Skús to neskôr."
+      : "Pripojenie sa prerušilo, názov sa preto nepodarilo overiť. Skús to po pripojení na internet.", true);
     return;
   }
 
-  list.forEach((item, i) => {
+  if (found.type === "mineral") {
+    show(plainView("candidate", name, {
+      name: found.title,
+      description: found.extract,
+      sourceTitle: found.title,
+      sourceUrl: found.url
+    }), "Možný minerál podľa anglickej Wikipédie. Nie je v našej databáze a treba ho overiť v odbornom zdroji.");
+  } else if (found.type === "ambiguous") {
+    show(plainView("unconfirmed", name),
+      `Názov „${name}“ má viac významov, minerál sa preto neurčil. Skús presnejší anglický názov.`, true);
+  } else if (found.type === "other") {
+    show(plainView("unconfirmed", name),
+      `Minerál „${name}“ sa nenašiel. Wikipédia pod týmto názvom vedie článok „${found.title}“, ktorý nie je označený ako minerál – môže ísť o horninu alebo iný pojem. Skús anglický názov minerálu.`, true);
+  } else {
+    show(plainView("unconfirmed", name),
+      `Minerál „${name}“ sa nenašiel. Skontroluj pravopis alebo skús anglický názov.`, true);
+  }
+}
+
+/* ---------- Zobrazenie ---------- */
+
+const KIND_LABELS = {
+  database: "Minerál z vlastnej databázy",
+  candidate: "Možný minerál – nepotvrdené",
+  own: "Vlastný neoverený záznam",
+  unconfirmed: "Nepotvrdený názov"
+};
+
+function addLink(parent, label, url) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = label;
+  parent.append(a);
+}
+
+function sourceLinks(view) {
+  const box = $("sources");
+  const q = enc(view.name);
+  box.innerHTML = "";
+
+  addLink(box, "Mindat", `https://www.mindat.org/search.php?search=${q}`);
+  // Webmineral má stránky len podľa anglických názvov minerálov.
+  if (view.kind === "database") {
+    addLink(box, "Webmineral", `https://webmineral.com/data/${q}.shtml`);
+  } else {
+    addLink(box, "Webmineral (abecedný zoznam)", "https://webmineral.com/Alphabetical_Listing.shtml");
+  }
+  addLink(box, "Mineralienatlas", `https://www.mineralienatlas.de/lexikon/index.php/MineralData?mineral=${q}`);
+  addLink(box, "Google Scholar", `https://scholar.google.com/scholar?q=${q}+mineral+Strunz`);
+}
+
+function renderOrigin(view) {
+  const box = $("origin");
+  box.textContent = "";
+
+  if (view.kind === "database") {
+    box.append(`Názov a zaradenie: vlastná databáza MineralClass, záznam ${view.databaseId}. ` +
+      `Stav: ${view.verified ? "overené" : "neoverené"}. ` +
+      (view.sources.length
+        ? "Odborný zdroj: " + view.sources.join("; ") + "."
+        : "Odborný zdroj zatiaľ nie je v databáze uvedený."));
+  } else if (view.kind === "candidate") {
+    box.append("Názov a opis: anglická Wikipédia, článok ");
+    if (view.sourceUrl) addLink(box, `„${view.sourceTitle}“`, view.sourceUrl);
+    else box.append(`„${view.sourceTitle || view.name}“`);
+    box.append(". Môže ísť aj o skupinu minerálov, odrodu alebo mineraloid. Strunzovo zaradenie a vzorec aplikácia z Wikipédie nepreberá.");
+  } else if (view.kind === "own") {
+    box.append("Vlastný záznam v tvojej zbierke. Názov nie je potvrdený odbornou databázou.");
+  } else {
+    box.append("Žiadny zdroj tento názov ako minerál nepotvrdil. Aplikácia preto nezobrazuje odborné údaje.");
+  }
+}
+
+function render() {
+  const view = current;
+  if (!view) {
+    $("result").classList.add("hidden");
+    return;
+  }
+  const record = findRecord(view);
+  const user = record?.user || { name: "", strunz: "", note: "", formula: "" };
+
+  $("result").classList.remove("hidden");
+  $("kind").textContent = KIND_LABELS[view.kind];
+  $("canonical").textContent =
+    view.kind === "database" ? view.name : user.name || view.name;
+  $("entered").textContent = view.entered;
+  $("strunz").textContent = view.strunz || "Neuvedené – spoľahlivý údaj zatiaľ nemáme.";
+  $("noteLabel").textContent = view.kind === "candidate"
+    ? "Charakteristika (Wikipédia, v angličtine)" : "Charakteristika";
+  $("note").textContent = view.description || "Neuvedené.";
+  $("formula").textContent = view.formula || "Neuvedený – spoľahlivý údaj zatiaľ nemáme.";
+  renderOrigin(view);
+
+  const mine = [
+    user.name && "Názov: " + user.name,
+    user.strunz && "Strunz: " + user.strunz,
+    user.formula && "Vzorec: " + user.formula,
+    user.note && "Poznámka: " + user.note,
+    user.note && record.legacyNote &&
+      "(Poznámka je prevzatá zo staršej verzie a môže obsahovať aj text z Wikipédie.)"
+  ].filter(Boolean);
+  $("mine").classList.toggle("hidden", !mine.length);
+  $("mineText").textContent = mine.join("\n");
+
+  $("editCanonical").value = user.name;
+  $("editStrunz").value = user.strunz;
+  $("editNote").value = user.note;
+  $("editFormula").value = user.formula;
+
+  $("saveBtn").textContent = record ? "★ Uložené"
+    : view.kind === "unconfirmed" ? "☆ Uložiť ako vlastný" : "☆ Uložiť";
+
+  sourceLinks(view);
+}
+
+function renderSaved() {
+  const state = readCollection();
+  const box = $("savedList");
+  box.innerHTML = "";
+
+  if (!state.ok) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "Zbierku sa nepodarilo prečítať. Jej obsah sa nezmazal. Vytvor zálohu tlačidlom nižšie a potom obnov údaje zo staršej zálohy.";
+    box.append(p);
+  } else if (!state.records.length) {
+    box.innerHTML = '<p class="muted">Zatiaľ nemáš uložené žiadne nerasty.</p>';
+  }
+
+  for (const record of state.records) {
     const row = document.createElement("div");
     row.className = "saved-item";
 
+    const mineral = record.databaseId && findById(record.databaseId);
+    const base = mineral ? mineral.name : record.name;
+    const label = record.user.name && record.user.name !== base
+      ? `${record.user.name} (${base})` : base;
+
     const name = document.createElement("strong");
-    name.textContent = item.canonical || item.entered;
+    name.textContent = label;
 
     const actions = document.createElement("div");
 
     const open = document.createElement("button");
     open.className = "secondary";
+    open.type = "button";
     open.textContent = "Otvoriť";
     open.onclick = () => {
-      current = item;
-      render(item);
+      lookupNumber++;
+      current = recordView(record);
+      render();
+      showMessage("");
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const del = document.createElement("button");
     del.className = "secondary";
+    del.type = "button";
     del.textContent = "Odstrániť";
     del.onclick = () => {
-      const items = saved();
-      items.splice(i, 1);
-      store(items);
-      renderSaved();
+      if (!confirm(`Naozaj odstrániť „${label}“ zo zbierky vrátane poznámok?`)) return;
+      if (guarded(() => {
+        rememberForUndo("odstránenie záznamu " + label);
+        writeCollection(records().filter(x => x.uid !== record.uid));
+      })) {
+        refresh();
+        showMessage(`Záznam „${label}“ bol odstránený. Môžeš to vrátiť späť v časti Záloha.`);
+      }
     };
 
-    actions.append(open, del);
+    actions.append(open, " ", del);
     row.append(name, actions);
-    $("savedList").append(row);
-  });
+    box.append(row);
+  }
+
+  let undo = null;
+  try { undo = JSON.parse(localStorage.getItem(KEY_UNDO)); } catch { /* nič */ }
+  const canUndo = Array.isArray(undo?.records);
+  $("undoBtn").classList.toggle("hidden", !canUndo);
+  if (canUndo) $("undoBtn").textContent = "Vrátiť späť: " + text(undo.label);
+
+  const last = localStorage.getItem(KEY_EXPORT);
+  $("lastExport").textContent = last
+    ? "Posledná vytvorená záloha: " + formatDate(last)
+    : "Záloha ešte nebola vytvorená.";
 }
+
+function refresh() {
+  renderSaved();
+  if (current) render();
+}
+
+/* ---------- Ukladanie ---------- */
+
+// Vytvorí záznam alebo doplní existujúci. Poznámky mení iba parameter user.
+function saveCurrent(user = null) {
+  const items = records();
+  const existing = findRecord(current, items);
+  const record = existing ? makeRecord(existing) : makeRecord({
+    databaseId: current.databaseId,
+    name: current.name,
+    info: {
+      kind: current.kind,
+      description: current.kind === "candidate" ? current.description : "",
+      sourceTitle: current.sourceTitle,
+      sourceUrl: current.sourceUrl
+    },
+    addedAt: now()
+  });
+
+  if (!record.entered.some(x => normalizeName(x) === normalizeName(current.entered))) {
+    record.entered.push(current.entered);
+  }
+  if (user) {
+    if (user.note !== record.user.note) record.legacyNote = false;
+    record.user = user;
+    record.updatedAt = now();
+  }
+
+  writeCollection(existing
+    ? items.map(x => x.uid === record.uid ? record : x)
+    : [record, ...items]);
+  current = { ...current, uid: record.uid };
+
+  // Požiada prehliadač, aby údaje nemazal pri nedostatku miesta.
+  navigator.storage?.persist?.().catch(() => {});
+  return Boolean(existing);
+}
+
+/* ---------- Záloha a obnova ---------- */
+
+function buildBackup() {
+  const state = readCollection();
+  return {
+    type: BACKUP_TYPE,
+    formatVersion: BACKUP_VERSION,
+    app: "MineralClass",
+    appVersion: APP_VERSION,
+    exportedAt: now(),
+    recordCount: state.records.length,
+    collection: { schemaVersion: SCHEMA_VERSION, records: state.records },
+    // Doslovné kópie pre prípad núdzovej záchrany:
+    originalV1: localStorage.getItem(KEY_V1),
+    unreadableCollection: state.ok ? null : state.raw
+  };
+}
+
+function exportBackup() {
+  const backup = buildBackup();
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
+  a.download = "mineralclass-zaloha-" +
+    local.slice(0, 19).replace("T", "-").replace(/:/g, "") + ".json";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+  try { localStorage.setItem(KEY_EXPORT, backup.exportedAt); } catch { /* nie je dôležité */ }
+  renderSaved();
+  showMessage(`Záloha (počet záznamov: ${backup.recordCount}) sa sťahuje. Skontroluj, či je súbor v priečinku Stiahnuté.`);
+}
+
+function parseBackup(raw) {
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw Error("Súbor nie je platný JSON.");
+  }
+  if (data?.type !== BACKUP_TYPE) throw Error("Súbor nie je zálohou aplikácie MineralClass.");
+  if (!Number.isInteger(data.formatVersion) || data.formatVersion > BACKUP_VERSION) {
+    throw Error("Záloha je z novšej verzie aplikácie. Najskôr aktualizuj aplikáciu.");
+  }
+  const items = data.collection?.records;
+  if (data.collection?.schemaVersion !== SCHEMA_VERSION || !Array.isArray(items)) {
+    throw Error("Záloha má poškodenú štruktúru.");
+  }
+  const valid = x => x && typeof x === "object" && !Array.isArray(x) &&
+    typeof x.name === "string" && Array.isArray(x.entered);
+  if (!items.every(valid) || data.recordCount !== items.length) {
+    throw Error("Záloha je neúplná alebo poškodená.");
+  }
+  return items.map(makeRecord);
+}
+
+async function importBackup(file) {
+  try {
+    if (file.size > MAX_IMPORT_BYTES) throw Error("Súbor je príliš veľký.");
+    const incoming = parseBackup(await file.text());
+    if (!incoming.length) throw Error("Záloha neobsahuje žiadne záznamy.");
+
+    const minerals = await loadDatabase();
+    const { records: result, stats } = combine(records(), incoming, minerals);
+
+    if (readCollection().ok && !stats.added && !stats.merged) {
+      showMessage("Všetky záznamy zo zálohy už v zbierke máš. Nič sa nezmenilo.");
+      return;
+    }
+    if (!confirm(
+      `Záloha obsahuje záznamy: ${incoming.length}.\n` +
+      `Pribudne: ${stats.added}\nDoplní sa: ${stats.merged}\nBez zmeny: ${stats.unchanged}\n\n` +
+      "Tvoje súčasné záznamy a poznámky ostanú zachované. Pokračovať?"
+    )) {
+      showMessage("Obnova bola zrušená. Nič sa nezmenilo.");
+      return;
+    }
+    rememberForUndo("obnovenie zo zálohy");
+    writeCollection(result);
+    refresh();
+    showMessage(`Obnova dokončená. Pribudlo: ${stats.added}, doplnené: ${stats.merged}, bez zmeny: ${stats.unchanged}.`);
+  } catch (error) {
+    showMessage("Zálohu sa nepodarilo obnoviť: " + error.message + " Zbierka ostala bez zmeny.", true);
+  }
+}
+
+function undoLast() {
+  let undo = null;
+  try { undo = JSON.parse(localStorage.getItem(KEY_UNDO)); } catch { /* nič */ }
+  if (!Array.isArray(undo?.records)) return;
+  if (!confirm(
+    `Vrátiť zbierku do stavu z ${formatDate(undo.at)} (počet záznamov: ${undo.records.length})?\n` +
+    "Zmeny urobené potom sa odložia a dajú sa vrátiť rovnakým tlačidlom."
+  )) return;
+
+  if (guarded(() => {
+    rememberForUndo("posledné vrátenie");
+    writeCollection(undo.records.map(makeRecord));
+  })) {
+    refresh();
+    showMessage("Predchádzajúci stav zbierky je obnovený.");
+  }
+}
+
+/* ---------- Ovládanie ---------- */
 
 $("searchForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -278,54 +866,114 @@ $("searchForm").addEventListener("submit", e => {
 
 $("editForm").addEventListener("submit", e => {
   e.preventDefault();
-
   if (!current) return;
 
-  current = {
-    ...current,
-    canonical: $("editCanonical").value.trim() || current.entered,
+  const user = {
+    name: $("editCanonical").value.trim(),
     strunz: $("editStrunz").value.trim(),
     note: $("editNote").value.trim(),
     formula: $("editFormula").value.trim()
   };
-
-  render(current);
-  showMessage("Údaje boli aktualizované.");
+  if (guarded(() => saveCurrent(user))) {
+    refresh();
+    showMessage("Tvoje údaje sú uložené v tomto zariadení.");
+  }
 });
 
 $("saveBtn").addEventListener("click", () => {
   if (!current) return;
-
-  const items = saved().filter(
-    x => normalizeName(x.entered) !== normalizeName(current.entered)
-  );
-
-  items.unshift(current);
-  store(items);
-
-  render(current);
-  renderSaved();
-
-  showMessage("Nerast bol uložený v tomto zariadení.");
-});
-
-$("clearSaved").addEventListener("click", () => {
-  if (confirm("Naozaj vymazať všetky uložené nerasty?")) {
-    store([]);
-    renderSaved();
+  let existed = false;
+  if (guarded(() => { existed = saveCurrent(); })) {
+    // Rozpísané, ešte neuložené úpravy vo formulári sa tým nesmú stratiť.
+    const draft = ["editCanonical", "editStrunz", "editNote", "editFormula"]
+      .map(id => [id, $(id).value]);
+    refresh();
+    draft.forEach(([id, value]) => { $(id).value = value; });
+    showMessage(existed
+      ? "Tento nerast už v zbierke máš. Tvoje poznámky ostali bez zmeny."
+      : "Nerast bol uložený v tomto zariadení.");
   }
 });
 
-window.addEventListener("online", () => {
-  $("online").textContent = "Online";
+$("clearSaved").addEventListener("click", () => {
+  const count = records().length;
+  if (!count) return;
+  if (!confirm(`Naozaj vymazať všetky uložené nerasty (${count}) vrátane poznámok?`)) return;
+  if (guarded(() => {
+    rememberForUndo("vymazanie zoznamu");
+    writeCollection([]);
+  })) {
+    refresh();
+    showMessage("Zoznam bol vymazaný. Môžeš to vrátiť späť v časti Záloha.");
+  }
 });
 
-window.addEventListener("offline", () => {
-  $("online").textContent = "Offline";
+$("exportBtn").addEventListener("click", exportBackup);
+$("importBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (file) await importBackup(file);
+  e.target.value = "";
 });
+$("undoBtn").addEventListener("click", undoLast);
 
-renderSaved();
-
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+function updateOnline() {
+  $("online").textContent = navigator.onLine ? "Online" : "Offline";
 }
+window.addEventListener("online", updateOnline);
+window.addEventListener("offline", updateOnline);
+window.addEventListener("storage", renderSaved);
+
+/* ---------- Aktualizácia aplikácie ---------- */
+
+async function registerServiceWorker() {
+  if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
+
+  try {
+    const registration = await navigator.serviceWorker.register("./sw.js");
+    const offer = worker => {
+      if (!navigator.serviceWorker.controller) return; // prvá inštalácia
+      $("updateBar").classList.remove("hidden");
+      $("updateBtn").onclick = () => {
+        navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
+        worker.postMessage("activate-update");
+      };
+    };
+
+    const watch = worker => {
+      worker?.addEventListener("statechange", () => {
+        if (worker.state === "installed") offer(worker);
+      });
+    };
+
+    if (registration.waiting) offer(registration.waiting);
+    watch(registration.installing);
+    registration.addEventListener("updatefound", () => watch(registration.installing));
+  } catch (error) {
+    console.warn("Offline režim sa nepodarilo pripraviť:", error);
+  }
+}
+
+/* ---------- Spustenie ---------- */
+
+async function start() {
+  $("version").textContent = APP_VERSION;
+  updateOnline();
+  registerServiceWorker();
+
+  const minerals = await loadDatabase();
+  try {
+    migrateV1(minerals);
+    // Záznamy, ktoré medzitým pribudli do databázy, sa priradia k minerálu.
+    const state = readCollection();
+    if (state.ok && minerals.length) {
+      const { records: linked } = combine(state.records, [], minerals);
+      if (JSON.stringify(linked) !== JSON.stringify(state.records)) writeCollection(linked);
+    }
+  } catch (error) {
+    showMessage("Pozor: " + error.message, true);
+  }
+  renderSaved();
+}
+
+start();
