@@ -1,6 +1,6 @@
 "use strict";
 
-/* MineralClass 1.2.0
+/* MineralClass 1.3.0
  *
  * ULOŽENÉ ÚDAJE V ZARIADENÍ (localStorage)
  *  mineralclass-saved-v1       pôvodný zoznam zo staršej verzie. Táto verzia ho
@@ -11,7 +11,7 @@
  *  mineralclass-last-export    dátum poslednej vytvorenej zálohy
  */
 
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const KEY_V1 = "mineralclass-saved-v1";
 const KEY_V1_SEEN = "mineralclass-saved-v1-seen";
 const KEY = "mineralclass-collection-v2";
@@ -85,8 +85,33 @@ function validMinerals(items) {
     }
     ids.add(m.id);
     return true;
+  }).filter((m, index, all) => {
+    // Odroda musí patriť k existujúcemu záznamu, ktorý sám nie je odrodou.
+    if (!m.parent_id) return true;
+    const parent = all.find(x => x.id === m.parent_id);
+    if (parent && !parent.parent_id) return true;
+    console.error("Chybný záznam databázy:", m.id, "neplatný základný minerál");
+    return false;
   });
 }
+
+// Druh záznamu: nie všetko v zbierke je samostatný minerál.
+const TYPES = {
+  mineral: { kind: "Minerál z vlastnej databázy" },
+  variety: { kind: "Odroda minerálu", tag: "odroda",
+    message: "Odroda, nie samostatný minerál. Vzorec a zaradenie patria základnému minerálu." },
+  group: { kind: "Skupina minerálov", tag: "skupina",
+    message: "Skupina príbuzných minerálov, nie jeden minerál. Presný minerál treba určiť samostatne." },
+  mixture: { kind: "Zmes minerálov", tag: "zmes",
+    message: "Nejde o samostatný minerál." },
+  rock: { kind: "Hornina, nie minerál", tag: "hornina",
+    message: "Hornina, nie minerál. Vzorec ani Strunzov kód preto nemá." },
+  glass: { kind: "Prírodné sklo, nie minerál", tag: "prírodné sklo",
+    message: "Prírodné sklo, nie minerál. Vzorec ani Strunzov kód preto nemá." },
+  term: { kind: "Všeobecný pojem", tag: "pojem",
+    message: "Všeobecný pojem, nie názov minerálu." }
+};
+const typeOf = mineral => TYPES[mineral.type] || TYPES.mineral;
 
 async function loadDatabase() {
   if (mineralDatabase) return mineralDatabase;
@@ -168,6 +193,9 @@ function displayName(mineral) {
   const sk = localName(mineral);
   return sk === mineral.name ? sk : `${sk} (${mineral.name})`;
 }
+
+const listName = mineral =>
+  displayName(mineral) + (typeOf(mineral).tag ? " – " + typeOf(mineral).tag : "");
 
 const findById = id =>
   (mineralDatabase || []).find(m => m.id === id) || null;
@@ -261,7 +289,7 @@ function linkRecord(record, minerals) {
     .map(name => findByName(minerals, name))
     .find(Boolean);
   // Pri názve, ktorý označuje aj horninu (dolomit), rozhodne používateľ.
-  if (!mineral || mineral.ambiguity) return record;
+  if (!mineral || mineral.ambiguity || mineral.type === "term") return record;
 
   const linked = makeRecord(record);
   linked.databaseId = mineral.id;
@@ -543,12 +571,13 @@ async function lookup(input, online = false) {
   const exact = findAllByName(minerals, name);
   if (exact.length === 1) {
     show(databaseView(exact[0], name), exact[0].ambiguity ||
+      typeOf(exact[0]).message ||
       "Minerál bol nájdený vo vlastnej databáze. Pri každom údaji je uvedený stav overenia a zdroj.");
     return;
   }
   if (exact.length > 1) {
     showCandidates(exact, name);
-    showMessage(`Názov „${name}“ patrí viacerým minerálom. Vyber správny.`);
+    showMessage(`Názov „${name}“ patrí viacerým záznamom. Vyber správny.`);
     return;
   }
 
@@ -562,7 +591,7 @@ async function lookup(input, online = false) {
   const similar = online ? [] : findSimilar(minerals, name);
   if (similar.length) {
     showCandidates(similar, name);
-    showMessage(`Názov „${name}“ v databáze presne nie je. Nemyslíš niektorý z týchto minerálov?`);
+    showMessage(`Názov „${name}“ v databáze presne nie je. Nemyslíš niektorý z týchto názvov?`);
     return;
   }
 
@@ -669,7 +698,7 @@ function showCandidates(minerals, name, offerOnline = true) {
   box.innerHTML = "";
 
   for (const mineral of minerals) {
-    const button = element("button", "secondary", displayName(mineral));
+    const button = element("button", "secondary", listName(mineral));
     button.type = "button";
     button.onclick = () => openMineral(mineral, name);
     box.append(button);
@@ -688,7 +717,7 @@ function openMineral(mineral, entered = localName(mineral)) {
   $("candidates").classList.add("hidden");
   current = databaseView(mineral, entered);
   render();
-  showMessage(mineral.ambiguity || "");
+  showMessage(mineral.ambiguity || typeOf(mineral).message || "");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -702,8 +731,12 @@ function renderClasses() {
   }
 
   const groups = new Map();
+  const others = [];
   for (const m of minerals) {
-    if (!m.strunz?.code) continue;
+    if (!m.strunz?.code) {
+      others.push(m);
+      continue;
+    }
     const key = m.strunz.class;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
@@ -720,20 +753,31 @@ function renderClasses() {
     for (const m of items) {
       if (m.strunz.subclass !== subclass) {
         subclass = m.strunz.subclass;
-        details.append(element("p", "hint", `${subclass} ${m.strunz.subclass_name}`));
+        details.append(element("p", "hint", `${subclass} ${m.strunz.subclass_name || ""}`.trim()));
       }
-      const button = element("button", "class-item", "");
-      button.type = "button";
-      button.append(element("strong", "", displayName(m)), element("span", "", m.strunz.code));
-      button.onclick = () => openMineral(m);
-      details.append(button);
+      details.append(classItem(m, m.strunz.code));
     }
+    box.append(details);
+  }
+
+  if (others.length) {
+    const details = element("details", "class-group");
+    details.append(element("summary", "", `Odrody, skupiny, horniny a iné (${others.length})`));
+    others.sort((a, b) => localName(a).localeCompare(localName(b), "sk"));
+    others.forEach(m => details.append(classItem(m, typeOf(m).tag || "bez kódu")));
     box.append(details);
   }
 }
 
+function classItem(mineral, label) {
+  const button = element("button", "class-item", "");
+  button.type = "button";
+  button.append(element("strong", "", displayName(mineral)), element("span", "", label));
+  button.onclick = () => openMineral(mineral);
+  return button;
+}
+
 const KIND_LABELS = {
-  database: "Minerál z vlastnej databázy",
   candidate: "Možný minerál – nepotvrdené",
   own: "Vlastný neoverený záznam",
   unconfirmed: "Nepotvrdený názov"
@@ -751,17 +795,23 @@ function addLink(parent, label, url) {
 function sourceLinks(view) {
   const box = $("sources");
   const q = enc(view.name);
+  // Odroda má odborné stránky pod základným minerálom, hornina ich nemá.
+  const base = view.mineral && (findById(view.mineral.parent_id) || view.mineral);
+  const hasPages = !base || base.type === "mineral";
   box.innerHTML = "";
 
   addLink(box, "Mindat", `https://www.mindat.org/search.php?search=${q}`);
   // Webmineral má stránky len podľa anglických názvov minerálov.
-  if (view.kind === "database") {
-    addLink(box, "Webmineral", sourceUrl("webmineral", view.mineral) || "https://webmineral.com/");
-  } else {
+  if (base && hasPages) {
+    addLink(box, "Webmineral", sourceUrl("webmineral", base) || "https://webmineral.com/");
+  } else if (!base) {
     addLink(box, "Webmineral (abecedný zoznam)", "https://webmineral.com/Alphabetical_Listing.shtml");
   }
-  addLink(box, "Mineralienatlas", `https://www.mineralienatlas.de/lexikon/index.php/MineralData?mineral=${q}`);
-  addLink(box, "Google Scholar", `https://scholar.google.com/scholar?q=${q}+mineral+Strunz`);
+  if (hasPages) {
+    addLink(box, "Mineralienatlas",
+      `https://www.mineralienatlas.de/lexikon/index.php/MineralData?mineral=${base ? enc(base.name) : q}`);
+  }
+  addLink(box, "Google Scholar", `https://scholar.google.com/scholar?q=${q}+${hasPages ? "mineral+Strunz" : "mineralogy"}`);
 }
 
 function renderOrigin(view) {
@@ -811,17 +861,49 @@ function renderFacts(view) {
   }
   appendStatus(names, m.names_info, m);
 
+  if (m.about) {
+    note.append(element("div", "", m.about.value));
+    appendStatus(note, m.about, m);
+  }
+
+  const parent = findById(m.parent_id);
+  if (parent) {
+    const line = element("div", "", "Základný záznam: ");
+    const button = element("button", "text-btn", listName(parent));
+    button.type = "button";
+    button.onclick = () => openMineral(parent);
+    line.append(button);
+    note.append(line);
+  }
+
+  // Odroda preberá odborné údaje základného minerálu, vždy s upozornením.
+  if (parent?.strunz) {
+    const from = `Údaj patrí základnému minerálu ${displayName(parent)}.`;
+    for (const node of [strunz, formula, note]) node.append(element("div", "proof", from));
+    renderMineralData(parent);
+  } else if (!m.strunz && m.type !== "mineral") {
+    const none = typeOf(m).message || NO_DATA;
+    strunz.textContent = none;
+    formula.textContent = "Neuvádza sa, nejde o samostatný minerál.";
+  } else {
+    renderMineralData(m);
+  }
+}
+
+function renderMineralData(m) {
+  const strunz = $("strunz"), note = $("note"), formula = $("formula");
   if (m.strunz?.code) {
     strunz.append(
       element("div", "", `Trieda: ${m.strunz.class} – ${m.strunz.class_name}`),
-      element("div", "", `Podtrieda: ${m.strunz.subclass} – ${m.strunz.subclass_name}`),
-      element("div", "", m.strunz.group_name.replace(/^s/, "S"))
+      element("div", "", `Podtrieda: ${m.strunz.subclass}` +
+        (m.strunz.subclass_name ? ` – ${m.strunz.subclass_name}` : "")),
+      element("div", "", (m.strunz.group_name || "").replace(/^s/, "S"))
     );
     const code = element("div", "", "Klasifikačný kód: ");
     code.append(element("strong", "", m.strunz.code), ` (${m.strunz.edition})`);
     strunz.append(code);
   } else {
-    strunz.textContent = NO_DATA;
+    strunz.append(NO_DATA);
   }
   appendStatus(strunz, m.strunz, m);
   if (m.older_classification) {
@@ -835,7 +917,7 @@ function renderFacts(view) {
     appendFormula(value, m.formula.value);
     formula.append(value);
   } else {
-    formula.textContent = NO_DATA;
+    formula.append(NO_DATA);
   }
   appendStatus(formula, m.formula, m);
 
@@ -855,7 +937,7 @@ function render() {
   const user = record?.user || { name: "", strunz: "", note: "", formula: "" };
 
   $("result").classList.remove("hidden");
-  $("kind").textContent = KIND_LABELS[view.kind];
+  $("kind").textContent = view.mineral ? typeOf(view.mineral).kind : KIND_LABELS[view.kind];
   $("canonical").textContent =
     view.mineral ? displayName(view.mineral) : user.name || view.name;
   $("entered").textContent = view.entered;
@@ -903,7 +985,7 @@ function renderSaved() {
     row.className = "saved-item";
 
     const mineral = record.databaseId && findById(record.databaseId);
-    const base = mineral ? displayName(mineral) : record.name;
+    const base = mineral ? listName(mineral) : record.name;
     const label = record.user.name && record.user.name !== base
       ? `${record.user.name} – ${base}` : base;
 

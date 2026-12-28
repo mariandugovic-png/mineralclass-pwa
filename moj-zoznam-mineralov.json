@@ -1,0 +1,1809 @@
+{
+ "type": "mineralclass-backup",
+ "formatVersion": 1,
+ "app": "MineralClass",
+ "appVersion": "1.3.0",
+ "exportedAt": "2026-12-28T12:00:00.000Z",
+ "recordCount": 78,
+ "collection": {
+  "schemaVersion": 2,
+  "records": [
+   {
+    "uid": "zoznam-MIN000023",
+    "databaseId": "MIN000023",
+    "name": "Uranophane",
+    "entered": [
+     "Uranofán"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000022",
+    "databaseId": "MIN000022",
+    "name": "Torbernite",
+    "entered": [
+     "Torbernit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000024",
+    "databaseId": "MIN000024",
+    "name": "Metatorbernite",
+    "entered": [
+     "Metatorbernit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000025",
+    "databaseId": "MIN000025",
+    "name": "Sklodowskite",
+    "entered": [
+     "Sklodowskit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000026",
+    "databaseId": "MIN000026",
+    "name": "Cuprosklodowskite",
+    "entered": [
+     "Kuprosklodowskit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000027",
+    "databaseId": "MIN000027",
+    "name": "Guilleminite",
+    "entered": [
+     "Guilleminit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000028",
+    "databaseId": "MIN000028",
+    "name": "Chalcocite",
+    "entered": [
+     "Chalkozín"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000029",
+    "databaseId": "MIN000029",
+    "name": "Bismuth",
+    "entered": [
+     "Bizmut"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000030",
+    "databaseId": "MIN000030",
+    "name": "Bukovskýite",
+    "entered": [
+     "Bukovskýit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000031",
+    "databaseId": "MIN000031",
+    "name": "Babingtonite",
+    "entered": [
+     "Babingtonit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000073",
+    "databaseId": "MIN000073",
+    "name": "Cobaltoan calcite",
+    "entered": [
+     "Kobaltokalcit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000001",
+    "databaseId": "MIN000001",
+    "name": "Allophane",
+    "entered": [
+     "Alofán"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000032",
+    "databaseId": "MIN000032",
+    "name": "Atacamite",
+    "entered": [
+     "Atacamit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000033",
+    "databaseId": "MIN000033",
+    "name": "Orpiment",
+    "entered": [
+     "Auripigment"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000034",
+    "databaseId": "MIN000034",
+    "name": "Brandholzite",
+    "entered": [
+     "Brandholzit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000035",
+    "databaseId": "MIN000035",
+    "name": "Chalcanthite",
+    "entered": [
+     "Chalkantit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000068",
+    "databaseId": "MIN000068",
+    "name": "Nontronite",
+    "entered": [
+     "Chlóropál"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000036",
+    "databaseId": "MIN000036",
+    "name": "Descloizite",
+    "entered": [
+     "Descloisit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000037",
+    "databaseId": "MIN000037",
+    "name": "Dravite",
+    "entered": [
+     "Dravit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000039",
+    "databaseId": "MIN000039",
+    "name": "Falcondoite",
+    "entered": [
+     "Falcondoit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000040",
+    "databaseId": "MIN000040",
+    "name": "Mimetite",
+    "entered": [
+     "Mimetit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "V pôvodnom zozname uvedené 2×.",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000041",
+    "databaseId": "MIN000041",
+    "name": "Gedrite",
+    "entered": [
+     "Gédrit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000042",
+    "databaseId": "MIN000042",
+    "name": "Getchellite",
+    "entered": [
+     "Getchellit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000076",
+    "databaseId": "MIN000076",
+    "name": "Heliodor",
+    "entered": [
+     "Heliodor"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000085",
+    "databaseId": "MIN000085",
+    "name": "Spectrolite",
+    "entered": [
+     "Spektrolit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000077",
+    "databaseId": "MIN000077",
+    "name": "Sagenite",
+    "entered": [
+     "Sagenit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "V pôvodnom zozname uvedené 2×.",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000043",
+    "databaseId": "MIN000043",
+    "name": "Libethenite",
+    "entered": [
+     "Libethenit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "V pôvodnom zozname uvedené 2×.",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000044",
+    "databaseId": "MIN000044",
+    "name": "Cyanotrichite",
+    "entered": [
+     "Kyanotrichit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000069",
+    "databaseId": "MIN000069",
+    "name": "Agate",
+    "entered": [
+     "Achát"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000075",
+    "databaseId": "MIN000075",
+    "name": "Aquamarine",
+    "entered": [
+     "Akvamarín"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000014",
+    "databaseId": "MIN000014",
+    "name": "Stibnite",
+    "entered": [
+     "Antimonit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000004",
+    "databaseId": "MIN000004",
+    "name": "Aragonite",
+    "entered": [
+     "Aragonit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000008",
+    "databaseId": "MIN000008",
+    "name": "Azurite",
+    "entered": [
+     "Azurit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000090",
+    "databaseId": "MIN000090",
+    "name": "Bauxite",
+    "entered": [
+     "Bauxit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000045",
+    "databaseId": "MIN000045",
+    "name": "Bornite",
+    "entered": [
+     "Bornit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000091",
+    "databaseId": "MIN000091",
+    "name": "Schist",
+    "entered": [
+     "Kryštalická bridlica"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000070",
+    "databaseId": "MIN000070",
+    "name": "Chalcedony",
+    "entered": [
+     "Chalcedon"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000005",
+    "databaseId": "MIN000005",
+    "name": "Dolomite",
+    "entered": [
+     "Dolomit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "Treba overiť, či ide o minerál alebo horninu.",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000083",
+    "databaseId": "MIN000083",
+    "name": "Wood opal",
+    "entered": [
+     "Drevný opál"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000011",
+    "databaseId": "MIN000011",
+    "name": "Galena",
+    "entered": [
+     "Galenit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000017",
+    "databaseId": "MIN000017",
+    "name": "Hematite",
+    "entered": [
+     "Hematit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000046",
+    "databaseId": "MIN000046",
+    "name": "Clinoclase",
+    "entered": [
+     "Klinoklas"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000095",
+    "databaseId": "MIN000095",
+    "name": "Crystal",
+    "entered": [
+     "Kryštál"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000078",
+    "databaseId": "MIN000078",
+    "name": "Kunzite",
+    "entered": [
+     "Kunzit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000018",
+    "databaseId": "MIN000018",
+    "name": "Magnetite",
+    "entered": [
+     "Magnetit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000007",
+    "databaseId": "MIN000007",
+    "name": "Malachite",
+    "entered": [
+     "Malachit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000047",
+    "databaseId": "MIN000047",
+    "name": "Muscovite",
+    "entered": [
+     "Muskovit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000093",
+    "databaseId": "MIN000093",
+    "name": "Obsidian",
+    "entered": [
+     "Obsidián"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000081",
+    "databaseId": "MIN000081",
+    "name": "Precious opal",
+    "entered": [
+     "Opál drahý"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000082",
+    "databaseId": "MIN000082",
+    "name": "Pink opal",
+    "entered": [
+     "Opál ružový"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000092",
+    "databaseId": "MIN000092",
+    "name": "Flint",
+    "entered": [
+     "Pazúrik"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000088",
+    "databaseId": "MIN000088",
+    "name": "Phillipsite",
+    "entered": [
+     "Phillipsit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000087",
+    "databaseId": "MIN000087",
+    "name": "Pyrochlore",
+    "entered": [
+     "Pyrochlór"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000048",
+    "databaseId": "MIN000048",
+    "name": "Pyrolusite",
+    "entered": [
+     "Pyroluzit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000049",
+    "databaseId": "MIN000049",
+    "name": "Rammelsbergite",
+    "entered": [
+     "Rammelsbergit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000050",
+    "databaseId": "MIN000050",
+    "name": "Skutterudite",
+    "entered": [
+     "Skutterudit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000021",
+    "databaseId": "MIN000021",
+    "name": "Gypsum",
+    "entered": [
+     "Sádrovec"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000051",
+    "databaseId": "MIN000051",
+    "name": "Sulphur",
+    "entered": [
+     "Síra"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000038",
+    "databaseId": "MIN000038",
+    "name": "Schorl",
+    "entered": [
+     "Skoryl"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000052",
+    "databaseId": "MIN000052",
+    "name": "Smythite",
+    "entered": [
+     "Smythit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000053",
+    "databaseId": "MIN000053",
+    "name": "Stannite",
+    "entered": [
+     "Stanit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000012",
+    "databaseId": "MIN000012",
+    "name": "Sphalerite",
+    "entered": [
+     "Sfalerit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000054",
+    "databaseId": "MIN000054",
+    "name": "Staurolite",
+    "entered": [
+     "Staurolit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000079",
+    "databaseId": "MIN000079",
+    "name": "Tanzanite",
+    "entered": [
+     "Tanzanit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000080",
+    "databaseId": "MIN000080",
+    "name": "Thulite",
+    "entered": [
+     "Thulit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000055",
+    "databaseId": "MIN000055",
+    "name": "Tintinaite",
+    "entered": [
+     "Tintinait"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000056",
+    "databaseId": "MIN000056",
+    "name": "Topaz",
+    "entered": [
+     "Topás"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000086",
+    "databaseId": "MIN000086",
+    "name": "Tourmaline",
+    "entered": [
+     "Turmalín"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000057",
+    "databaseId": "MIN000057",
+    "name": "Uvarovite",
+    "entered": [
+     "Uvarovit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000058",
+    "databaseId": "MIN000058",
+    "name": "Vivianite",
+    "entered": [
+     "Vivianit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000094",
+    "databaseId": "MIN000094",
+    "name": "Moldavite",
+    "entered": [
+     "Vltavín"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000059",
+    "databaseId": "MIN000059",
+    "name": "Wulfenite",
+    "entered": [
+     "Wulfenit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000071",
+    "databaseId": "MIN000071",
+    "name": "Smoky quartz",
+    "entered": [
+     "Záhneda"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000060",
+    "databaseId": "MIN000060",
+    "name": "Zinkenite",
+    "entered": [
+     "Zinkenit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000074",
+    "databaseId": "MIN000074",
+    "name": "Zeiringite",
+    "entered": [
+     "Zeiringit"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000061",
+    "databaseId": "MIN000061",
+    "name": "Zinc",
+    "entered": [
+     "Zinok"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000062",
+    "databaseId": "MIN000062",
+    "name": "Gold",
+    "entered": [
+     "Zlato"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   },
+   {
+    "uid": "zoznam-MIN000089",
+    "databaseId": "MIN000089",
+    "name": "Granite",
+    "entered": [
+     "Žula"
+    ],
+    "user": {
+     "name": "",
+     "strunz": "",
+     "note": "",
+     "formula": ""
+    },
+    "info": {
+     "kind": "own",
+     "description": "",
+     "sourceTitle": "",
+     "sourceUrl": ""
+    },
+    "legacyNote": false,
+    "addedAt": null,
+    "updatedAt": null
+   }
+  ]
+ },
+ "originalV1": null,
+ "unreadableCollection": null
+}

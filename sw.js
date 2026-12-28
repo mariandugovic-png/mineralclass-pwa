@@ -1,7 +1,7 @@
 // Pri každej zmene súborov aplikácie zvýš číslo verzie.
 // Používateľská zbierka je v localStorage a tento súbor sa jej nedotýka.
 const PREFIX = "mineralclass-";
-const CACHE = PREFIX + "v5";
+const CACHE = PREFIX + "v6";
 
 const CORE = [
   "./",
