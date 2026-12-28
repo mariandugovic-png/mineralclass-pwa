@@ -1,6 +1,6 @@
 "use strict";
 
-/* MineralClass 1.1.0
+/* MineralClass 1.2.0
  *
  * ULOŽENÉ ÚDAJE V ZARIADENÍ (localStorage)
  *  mineralclass-saved-v1       pôvodný zoznam zo staršej verzie. Táto verzia ho
@@ -11,7 +11,7 @@
  *  mineralclass-last-export    dátum poslednej vytvorenej zálohy
  */
 
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const KEY_V1 = "mineralclass-saved-v1";
 const KEY_V1_SEEN = "mineralclass-saved-v1-seen";
 const KEY = "mineralclass-collection-v2";
@@ -30,6 +30,7 @@ const $ = id => document.getElementById(id);
 
 let current = null;          // práve zobrazený výsledok
 let mineralDatabase = null;  // odborná databáza (minerals.json)
+let databaseSources = {};    // zoznam zdrojov z databázy
 let lookupNumber = 0;        // aby starší pomalý výsledok neprepísal novší
 
 /* ---------- Pomocné funkcie ---------- */
@@ -50,6 +51,7 @@ function normalizeName(s) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/ß/g, "ss")
     .trim()
     .replace(/\s+/g, " ");
 }
@@ -66,6 +68,26 @@ function showMessage(msg, error = false) {
 
 /* ---------- Odborná databáza ---------- */
 
+// Kontrola správnosti: chybný záznam sa nezobrazí, ostatné fungujú ďalej.
+function validMinerals(items) {
+  const ids = new Set();
+  return items.filter(m => {
+    const problem =
+      !m || typeof m.id !== "string" || typeof m.name !== "string" ? "chýba ID alebo názov"
+      : ids.has(m.id) ? "opakované ID"
+      : m.strunz?.code && !/^\d{1,2}\.[A-Z]{2}\.\d{2}[a-z]?$/.test(m.strunz.code) ? "neplatný Strunzov kód"
+      : [m.strunz, m.formula, m.crystal_system, m.hardness].some(x =>
+          x?.status === "verified" && !x.sources?.length) ? "overený údaj bez zdroja"
+      : "";
+    if (problem) {
+      console.error("Chybný záznam databázy:", m?.id, problem);
+      return false;
+    }
+    ids.add(m.id);
+    return true;
+  });
+}
+
 async function loadDatabase() {
   if (mineralDatabase) return mineralDatabase;
 
@@ -74,11 +96,12 @@ async function loadDatabase() {
     if (!response.ok) throw Error("HTTP " + response.status);
 
     const data = await response.json();
-    if (!Array.isArray(data.minerals)) {
+    if (data.schema_version !== 2 || !Array.isArray(data.minerals)) {
       throw Error("Nesprávna štruktúra databázy.");
     }
 
-    mineralDatabase = data.minerals;
+    databaseSources = data.sources || {};
+    mineralDatabase = validMinerals(data.minerals);
     return mineralDatabase;
   } catch (error) {
     console.warn("Vlastná databáza nie je dostupná:", error);
@@ -92,8 +115,59 @@ const mineralNames = mineral => [
   ...Object.values(mineral.names || {}).flat()
 ].map(normalizeName).filter(Boolean);
 
-const findByName = (minerals, name) =>
-  minerals.find(m => mineralNames(m).includes(normalizeName(name))) || null;
+const findAllByName = (minerals, name) =>
+  minerals.filter(m => mineralNames(m).includes(normalizeName(name)));
+
+// Vráti minerál iba vtedy, keď názov patrí práve jednému.
+function findByName(minerals, name) {
+  const found = findAllByName(minerals, name);
+  return found.length === 1 ? found[0] : null;
+}
+
+// Počet preklepov medzi dvoma slovami (Levenshteinova vzdialenosť).
+function typoCount(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(
+        row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    row = next;
+  }
+  return row[b.length];
+}
+
+// Podobné názvy: najprv čiastočná zhoda, potom preklepy. Nič sa nevyberá samo.
+function findSimilar(minerals, name) {
+  const q = normalizeName(name);
+  if (q.length < 3) return [];
+  const allowed = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
+
+  return minerals
+    .map(mineral => {
+      const names = mineralNames(mineral);
+      const score = Math.min(...names.map(n =>
+        n.startsWith(q) ? 0
+          : n.includes(q) ? 1
+          : Math.abs(n.length - q.length) <= allowed && typoCount(n, q) <= allowed
+            ? 1 + typoCount(n, q) : 99
+      ));
+      return { mineral, score };
+    })
+    .filter(x => x.score < 99)
+    .sort((a, b) => a.score - b.score || a.mineral.name.localeCompare(b.mineral.name))
+    .slice(0, 8)
+    .map(x => x.mineral);
+}
+
+const localName = mineral => mineral.names?.sk?.[0] || mineral.name;
+
+function displayName(mineral) {
+  const sk = localName(mineral);
+  return sk === mineral.name ? sk : `${sk} (${mineral.name})`;
+}
 
 const findById = id =>
   (mineralDatabase || []).find(m => m.id === id) || null;
@@ -186,7 +260,8 @@ function linkRecord(record, minerals) {
   const mineral = [record.name, ...record.entered]
     .map(name => findByName(minerals, name))
     .find(Boolean);
-  if (!mineral) return record;
+  // Pri názve, ktorý označuje aj horninu (dolomit), rozhodne používateľ.
+  if (!mineral || mineral.ambiguity) return record;
 
   const linked = makeRecord(record);
   linked.databaseId = mineral.id;
@@ -356,37 +431,19 @@ function migrateV1(minerals) {
 /* ---------- Výsledky vyhľadávania ---------- */
 
 function databaseView(mineral, entered) {
-  const strunz = mineral.strunz || {};
-  let strunzText = "";
-
-  if (strunz.verified === true) {
-    strunzText = [
-      strunz.class ? strunz.class + " – " + (strunz.class_name || "") : "",
-      strunz.code || ""
-    ].filter(Boolean).join(" | ");
-  } else if (strunz.code) {
-    strunzText = "NEOVERENÉ – pracovný údaj: " + strunz.code +
-      (strunz.class_name ? " (" + strunz.class_name + ")" : "");
-  }
-
   return {
     kind: "database",
     databaseId: mineral.id,
     entered,
     name: mineral.name,
-    strunz: strunzText,
-    description: mineral.description || "",
-    formula: mineral.chemical_formula || "",
-    verified: mineral.verification?.status === "verified",
-    sources: (mineral.sources || [])
-      .map(s => typeof s === "string" ? s : s?.name || s?.title || "")
-      .filter(Boolean)
+    mineral,
+    description: ""
   };
 }
 
 const plainView = (kind, entered, extra = {}) => ({
   kind, databaseId: null, entered, name: entered,
-  strunz: "", description: "", formula: "", ...extra
+  description: "", ...extra
 });
 
 function recordView(record) {
@@ -459,7 +516,8 @@ async function askWikipedia(name) {
   };
 }
 
-async function lookup(input) {
+// online = true: používateľ odmietol podobné názvy a chce hľadať na Wikipédii.
+async function lookup(input, online = false) {
   const name = input.trim();
   const number = ++lookupNumber;
   const show = (view, msg, error = false) => {
@@ -470,6 +528,7 @@ async function lookup(input) {
   };
 
   $("result").classList.add("hidden");
+  $("candidates").classList.add("hidden");
   current = null;
 
   if (name.length > 100 || /[|#<>[\]{}\u0000-\u001f]/.test(name)) {
@@ -481,12 +540,15 @@ async function lookup(input) {
   const minerals = await loadDatabase();
   if (number !== lookupNumber) return;
 
-  const mineral = findByName(minerals, name);
-  if (mineral) {
-    const view = databaseView(mineral, name);
-    show(view, view.verified
-      ? "Minerál bol nájdený vo vlastnej databáze. Údaje sú označené ako overené."
-      : "Minerál bol nájdený vo vlastnej databáze. Niektoré údaje ešte čakajú na odborné overenie.");
+  const exact = findAllByName(minerals, name);
+  if (exact.length === 1) {
+    show(databaseView(exact[0], name), exact[0].ambiguity ||
+      "Minerál bol nájdený vo vlastnej databáze. Pri každom údaji je uvedený stav overenia a zdroj.");
+    return;
+  }
+  if (exact.length > 1) {
+    showCandidates(exact, name);
+    showMessage(`Názov „${name}“ patrí viacerým minerálom. Vyber správny.`);
     return;
   }
 
@@ -494,6 +556,13 @@ async function lookup(input) {
   if (own) {
     show({ ...recordView(own), entered: name },
       "Tento názov máš vo svojej zbierke. V odbornej databáze zatiaľ nie je.");
+    return;
+  }
+
+  const similar = online ? [] : findSimilar(minerals, name);
+  if (similar.length) {
+    showCandidates(similar, name);
+    showMessage(`Názov „${name}“ v databáze presne nie je. Nemyslíš niektorý z týchto minerálov?`);
     return;
   }
 
@@ -513,6 +582,16 @@ async function lookup(input) {
     show(plainView("unconfirmed", name), navigator.onLine
       ? "Wikipédia teraz neodpovedá, názov sa preto nepodarilo overiť. Skús to neskôr."
       : "Pripojenie sa prerušilo, názov sa preto nepodarilo overiť. Skús to po pripojení na internet.", true);
+    return;
+  }
+
+  // Wikipédia presmerovala na minerál, ktorý v databáze máme (napr. ľudový názov).
+  const known = found.type === "mineral" &&
+    findByName(minerals, found.title.replace(/ \(mineral\)$/, ""));
+  if (known) {
+    if (number !== lookupNumber) return;
+    showCandidates([known], name, false);
+    showMessage(`Wikipédia pod názvom „${name}“ vedie článok „${found.title}“. Môže ísť o iný názov alebo odrodu tohto minerálu:`);
     return;
   }
 
@@ -536,6 +615,122 @@ async function lookup(input) {
 }
 
 /* ---------- Zobrazenie ---------- */
+
+const STATUS_LABELS = {
+  verified: "Overené",
+  partial: "Čiastočne overené",
+  unverified: "Neoverené",
+  unknown: "Neznáme"
+};
+
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
+}
+
+// Zápis Fe^{3+}_{2}O_{4} zobrazí s hornými a dolnými indexmi.
+function appendFormula(parent, formula) {
+  for (const part of formula.split(/([_^]\{[^}]*\})/)) {
+    if (/^[_^]\{/.test(part)) {
+      parent.append(element(part[0] === "_" ? "sub" : "sup", "", part.slice(2, -1)));
+    } else if (part) {
+      parent.append(part);
+    }
+  }
+}
+
+function sourceUrl(key, mineral) {
+  const name = mineral.source_names?.[key] || mineral.name;
+  const url = databaseSources[key]?.url;
+  return url?.startsWith("https://") ? url.replace("{name}", enc(name)) : "";
+}
+
+// Riadok pod údajom: stav overenia, odkazy na zdroje a poznámka.
+function appendStatus(parent, data, mineral) {
+  const status = STATUS_LABELS[data?.status] ? data.status : "unknown";
+  const line = element("div", "proof");
+  line.append(element("span", "badge " + status, STATUS_LABELS[status]));
+
+  (data?.sources || []).forEach((key, index) => {
+    line.append(index ? ", " : " Zdroj: ");
+    const label = databaseSources[key]?.name || key;
+    const url = sourceUrl(key, mineral);
+    if (url) addLink(line, label, url);
+    else line.append(label);
+  });
+  parent.append(line);
+  if (data?.note) parent.append(element("div", "proof", data.note));
+}
+
+function showCandidates(minerals, name, offerOnline = true) {
+  const box = $("candidateList");
+  box.innerHTML = "";
+
+  for (const mineral of minerals) {
+    const button = element("button", "secondary", displayName(mineral));
+    button.type = "button";
+    button.onclick = () => openMineral(mineral, name);
+    box.append(button);
+  }
+  if (offerOnline) {
+    const other = element("button", "text-btn", `Žiadny z nich – hľadať „${name}“ na Wikipédii`);
+    other.type = "button";
+    other.onclick = () => lookup(name, true);
+    box.append(other);
+  }
+  $("candidates").classList.remove("hidden");
+}
+
+function openMineral(mineral, entered = localName(mineral)) {
+  lookupNumber++;
+  $("candidates").classList.add("hidden");
+  current = databaseView(mineral, entered);
+  render();
+  showMessage(mineral.ambiguity || "");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderClasses() {
+  const box = $("classList");
+  box.innerHTML = "";
+  const minerals = mineralDatabase || [];
+  if (!minerals.length) {
+    box.append(element("p", "muted", "Databáza sa nenačítala. Skús aplikáciu otvoriť znova."));
+    return;
+  }
+
+  const groups = new Map();
+  for (const m of minerals) {
+    if (!m.strunz?.code) continue;
+    const key = m.strunz.class;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(m);
+  }
+
+  for (const [key, items] of [...groups].sort((a, b) => a[0] - b[0])) {
+    const details = element("details", "class-group");
+    details.append(element("summary", "",
+      `${key} – ${items[0].strunz.class_name} (${items.length})`));
+
+    let subclass = "";
+    items.sort((a, b) => a.strunz.code.localeCompare(b.strunz.code) ||
+      localName(a).localeCompare(localName(b), "sk"));
+    for (const m of items) {
+      if (m.strunz.subclass !== subclass) {
+        subclass = m.strunz.subclass;
+        details.append(element("p", "hint", `${subclass} ${m.strunz.subclass_name}`));
+      }
+      const button = element("button", "class-item", "");
+      button.type = "button";
+      button.append(element("strong", "", displayName(m)), element("span", "", m.strunz.code));
+      button.onclick = () => openMineral(m);
+      details.append(button);
+    }
+    box.append(details);
+  }
+}
 
 const KIND_LABELS = {
   database: "Minerál z vlastnej databázy",
@@ -561,7 +756,7 @@ function sourceLinks(view) {
   addLink(box, "Mindat", `https://www.mindat.org/search.php?search=${q}`);
   // Webmineral má stránky len podľa anglických názvov minerálov.
   if (view.kind === "database") {
-    addLink(box, "Webmineral", `https://webmineral.com/data/${q}.shtml`);
+    addLink(box, "Webmineral", sourceUrl("webmineral", view.mineral) || "https://webmineral.com/");
   } else {
     addLink(box, "Webmineral (abecedný zoznam)", "https://webmineral.com/Alphabetical_Listing.shtml");
   }
@@ -574,11 +769,9 @@ function renderOrigin(view) {
   box.textContent = "";
 
   if (view.kind === "database") {
-    box.append(`Názov a zaradenie: vlastná databáza MineralClass, záznam ${view.databaseId}. ` +
-      `Stav: ${view.verified ? "overené" : "neoverené"}. ` +
-      (view.sources.length
-        ? "Odborný zdroj: " + view.sources.join("; ") + "."
-        : "Odborný zdroj zatiaľ nie je v databáze uvedený."));
+    box.append(`Vlastná databáza MineralClass, záznam ${view.databaseId}, ` +
+      `kontrola údajov ${view.mineral.verified_date || "neuvedená"}. ` +
+      "Stav a zdroj sú uvedené pri každom údaji. „Overené“ znamená zhodu dvoch odborných zdrojov.");
   } else if (view.kind === "candidate") {
     box.append("Názov a opis: anglická Wikipédia, článok ");
     if (view.sourceUrl) addLink(box, `„${view.sourceTitle}“`, view.sourceUrl);
@@ -589,6 +782,67 @@ function renderOrigin(view) {
   } else {
     box.append("Žiadny zdroj tento názov ako minerál nepotvrdil. Aplikácia preto nezobrazuje odborné údaje.");
   }
+}
+
+const NO_DATA = "Neuvedené – spoľahlivý údaj zatiaľ nemáme.";
+
+function renderFacts(view) {
+  const strunz = $("strunz"), note = $("note"), formula = $("formula"), names = $("names");
+  [strunz, note, formula, names].forEach(node => { node.textContent = ""; });
+  const m = view.mineral;
+  $("namesField").classList.toggle("hidden", !m);
+  $("noteLabel").textContent = view.kind === "candidate"
+    ? "Charakteristika (Wikipédia, v angličtine)" : "Charakteristika";
+
+  if (!m) {
+    strunz.textContent = NO_DATA;
+    formula.textContent = NO_DATA;
+    note.textContent = view.description || "Neuvedené.";
+    return;
+  }
+
+  for (const [label, code] of [
+    ["Slovensky", "sk"], ["Česky", "cs"], ["Nemecky", "de"], ["Anglicky", "en"]
+  ]) {
+    names.append(element("div", "", `${label}: ${(m.names?.[code] || []).join(", ") || "neuvedené"}`));
+  }
+  if (m.synonyms?.length) {
+    names.append(element("div", "", "Synonymá a staršie názvy: " + m.synonyms.join(", ")));
+  }
+  appendStatus(names, m.names_info, m);
+
+  if (m.strunz?.code) {
+    strunz.append(
+      element("div", "", `Trieda: ${m.strunz.class} – ${m.strunz.class_name}`),
+      element("div", "", `Podtrieda: ${m.strunz.subclass} – ${m.strunz.subclass_name}`),
+      element("div", "", m.strunz.group_name.replace(/^s/, "S"))
+    );
+    const code = element("div", "", "Klasifikačný kód: ");
+    code.append(element("strong", "", m.strunz.code), ` (${m.strunz.edition})`);
+    strunz.append(code);
+  } else {
+    strunz.textContent = NO_DATA;
+  }
+  appendStatus(strunz, m.strunz, m);
+  if (m.older_classification) {
+    const old = m.older_classification;
+    strunz.append(element("div", "proof",
+      `Iný systém – ${old.system}: ${old.code} (${databaseSources[old.source]?.name || old.source})`));
+  }
+
+  if (m.formula?.value) {
+    const value = element("div", "formula");
+    appendFormula(value, m.formula.value);
+    formula.append(value);
+  } else {
+    formula.textContent = NO_DATA;
+  }
+  appendStatus(formula, m.formula, m);
+
+  note.append(element("div", "", "Kryštálová sústava: " + (m.crystal_system?.value || "neuvedená")));
+  appendStatus(note, m.crystal_system, m);
+  note.append(element("div", "", "Tvrdosť (Mohs): " + (m.hardness?.value || "neuvedená")));
+  appendStatus(note, m.hardness, m);
 }
 
 function render() {
@@ -603,13 +857,9 @@ function render() {
   $("result").classList.remove("hidden");
   $("kind").textContent = KIND_LABELS[view.kind];
   $("canonical").textContent =
-    view.kind === "database" ? view.name : user.name || view.name;
+    view.mineral ? displayName(view.mineral) : user.name || view.name;
   $("entered").textContent = view.entered;
-  $("strunz").textContent = view.strunz || "Neuvedené – spoľahlivý údaj zatiaľ nemáme.";
-  $("noteLabel").textContent = view.kind === "candidate"
-    ? "Charakteristika (Wikipédia, v angličtine)" : "Charakteristika";
-  $("note").textContent = view.description || "Neuvedené.";
-  $("formula").textContent = view.formula || "Neuvedený – spoľahlivý údaj zatiaľ nemáme.";
+  renderFacts(view);
   renderOrigin(view);
 
   const mine = [
@@ -653,9 +903,9 @@ function renderSaved() {
     row.className = "saved-item";
 
     const mineral = record.databaseId && findById(record.databaseId);
-    const base = mineral ? mineral.name : record.name;
+    const base = mineral ? displayName(mineral) : record.name;
     const label = record.user.name && record.user.name !== base
-      ? `${record.user.name} (${base})` : base;
+      ? `${record.user.name} – ${base}` : base;
 
     const name = document.createElement("strong");
     name.textContent = label;
@@ -668,6 +918,7 @@ function renderSaved() {
     open.textContent = "Otvoriť";
     open.onclick = () => {
       lookupNumber++;
+      $("candidates").classList.add("hidden");
       current = recordView(record);
       render();
       showMessage("");
@@ -968,12 +1219,16 @@ async function start() {
     const state = readCollection();
     if (state.ok && minerals.length) {
       const { records: linked } = combine(state.records, [], minerals);
-      if (JSON.stringify(linked) !== JSON.stringify(state.records)) writeCollection(linked);
+      if (JSON.stringify(linked) !== JSON.stringify(state.records)) {
+        rememberForUndo("priradenie zbierky k novej databáze");
+        writeCollection(linked);
+      }
     }
   } catch (error) {
     showMessage("Pozor: " + error.message, true);
   }
   renderSaved();
+  renderClasses();
 }
 
 start();

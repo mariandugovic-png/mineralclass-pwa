@@ -24,21 +24,27 @@
         <input id="mineralName" type="search" placeholder="Napr. Alofán, malachit, torbernit…" autocomplete="off" required>
         <button type="submit">Vyhľadať</button>
       </form>
-      <p class="hint">Minerály z vlastnej databázy nájdeš po slovensky, česky, nemecky aj anglicky. Pri ostatných skús anglický názov.</p>
+      <p class="hint">Minerály z vlastnej databázy nájdeš po slovensky, česky, nemecky aj anglicky, stačí aj časť názvu. Pri ostatných skús anglický názov.</p>
     </section>
 
     <div id="message" role="status" aria-live="polite"></div>
 
+    <section id="candidates" class="panel hidden">
+      <h2>Možné minerály</h2>
+      <div id="candidateList" class="sources"></div>
+    </section>
+
     <section id="result" class="panel hidden">
       <div class="result-head"><div><span id="kind" class="eyebrow">Výsledok vyhľadávania</span><h2 id="canonical">—</h2></div><button id="saveBtn" class="secondary" type="button">☆ Uložiť</button></div>
       <div class="field"><span class="field-label">Zadaný názov</span><p id="entered">—</p></div>
-      <div class="field"><span class="field-label">Trieda podľa Strunza</span><p id="strunz">—</p></div>
-      <div class="field"><span id="noteLabel" class="field-label">Charakteristika</span><p id="note">—</p></div>
-      <div class="field"><span class="field-label">Chemický vzorec</span><p id="formula">—</p></div>
+      <div id="namesField" class="field hidden"><span class="field-label">Názvy</span><div id="names"></div></div>
+      <div class="field"><span class="field-label">Strunzova klasifikácia</span><div id="strunz">—</div></div>
+      <div class="field"><span id="noteLabel" class="field-label">Charakteristika</span><div id="note">—</div></div>
+      <div class="field"><span class="field-label">Chemický vzorec</span><div id="formula">—</div></div>
       <div id="mine" class="field hidden"><span class="field-label">Moje údaje (neoverené, vidíš ich len ty)</span><p id="mineText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></div>
       <div class="notice"><strong>Pôvod údajov:</strong> <span id="origin"></span></div>
       <h3>Kde si údaje overiť</h3>
-      <p class="hint" style="margin:0 0 8px">Externé stránky. Zobrazené údaje z nich neboli automaticky prevzaté.</p>
+      <p class="hint" style="margin:0 0 8px">Externé stránky na vlastnú kontrolu.</p>
       <div id="sources" class="sources"></div>
       <details>
         <summary>Moje údaje a poznámka</summary>
@@ -55,6 +61,12 @@
     <section class="panel">
       <div class="section-head"><h2>Moje uložené nerasty</h2><button id="clearSaved" class="text-btn" type="button">Vymazať zoznam</button></div>
       <div id="savedList" class="saved-list"><p class="muted">Zatiaľ nemáš uložené žiadne nerasty.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Minerály podľa Strunza</h2>
+      <p class="hint" style="margin:0 0 4px">Zobrazujú sa iba triedy, v ktorých už databáza má minerály.</p>
+      <div id="classList"></div>
     </section>
 
     <section class="panel">

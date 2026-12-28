@@ -1,34 +1,1582 @@
-
 {
-  "database_name": "MineralClass",
-  "database_version": "1.0",
-  "last_updated": "2026-12-11",
-  "minerals": [
-    {
-      "id": "MIN000001",
-      "name": "Allophane",
-      "names": {
-        "sk": ["Alofán"],
-        "cs": ["Allofan"],
-        "de": ["Allophan"],
-        "en": ["Allophane"]
-      },
-      "strunz": {
-        "class": "9",
-        "class_name": "Silikáty a germanáty",
-        "code": "9.ED.20",
-        "verified": false
-      },
-      "chemical_formula": null,
-      "description": null,
-      "synonyms": [],
-      "sources": [],
-      "verification": {
-        "status": "pending",
-        "verified_date": null,
-        "notes": "Čaká na odborné overenie."
-      }
-    }
-  ]
+ "database_name": "MineralClass",
+ "schema_version": 2,
+ "database_version": "2.0",
+ "last_updated": "2026-12-28",
+ "sources": {
+  "mineralienatlas": {
+   "name": "Mineralienatlas",
+   "url": "https://www.mineralienatlas.de/lexikon/index.php/MineralData?mineral={name}",
+   "accessed": "2026-12-28"
+  },
+  "webmineral": {
+   "name": "Webmineral",
+   "url": "https://webmineral.com/data/{name}.shtml",
+   "accessed": "2026-12-28"
+  },
+  "wikipedia": {
+   "name": "Wikipédia (slovenská, česká, nemecká)",
+   "url": null,
+   "accessed": "2026-12-28"
+  }
+ },
+ "changelog": [
+  {
+   "version": "2.0",
+   "date": "2026-12-28",
+   "changes": "Nová štruktúra so stavom a zdrojom pri každom údaji. Doplnený alofán (MIN000001), pridané MIN000002 – MIN000022."
+  },
+  {
+   "version": "1.0",
+   "date": "2026-12-11",
+   "changes": "Prvá verzia databázy, záznam MIN000001."
+  }
+ ],
+ "minerals": [
+  {
+   "id": "MIN000001",
+   "name": "Allophane",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Alofán"
+    ],
+    "cs": [
+     "Allofan",
+     "Allofán"
+    ],
+    "de": [
+     "Allophan"
+    ],
+    "en": [
+     "Allophane"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia",
+     "webmineral"
+    ]
+   },
+   "synonyms": [
+    "Ilbait",
+    "Riemannit",
+    "Elhuyarit",
+    "Ilbaite",
+    "Protoallophane",
+    "Schrotterite"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.E",
+    "subclass_name": "Fylosilikáty (vrstevnaté silikáty)",
+    "group_name": "skupina bismutoferritu",
+    "code": "9.ED.20",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "Al_{2}O_{3}·(SiO_{2})_{1,3–2}·(H_{2}O)_{2,5–3}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified",
+    "note": "Zloženie je premenlivé. Čísla 1,3 – 2 a 2,5 – 3 udávajú rozpätie podielu SiO₂ a vody."
+   },
+   "crystal_system": {
+    "value": "amorfný (bez kryštálov)",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "2 – 3",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Zdroje sa líšia: Mineralienatlas uvádza 2 – 3, Webmineral 3."
+   },
+   "older_classification": {
+    "system": "Systematika Lapis",
+    "code": "VIII/H.26-010",
+    "source": "mineralienatlas"
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000002",
+   "name": "Quartz",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Kremeň"
+    ],
+    "cs": [
+     "Křemen"
+    ],
+    "de": [
+     "Quarz"
+    ],
+    "en": [
+     "Quartz"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Tiefquarz"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "4",
+    "class_name": "Oxidy a hydroxidy",
+    "subclass": "4.D",
+    "subclass_name": "Pomer kov : kyslík = 1 : 2 a podobný",
+    "group_name": "skupina kremeňa",
+    "code": "4.DA.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "SiO_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "7",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000003",
+   "name": "Calcite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Kalcit"
+    ],
+    "cs": [
+     "Kalcit"
+    ],
+    "de": [
+     "Calcit"
+    ],
+    "en": [
+     "Calcite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Kalzit",
+    "Kalkspat"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina kalcitu",
+    "code": "5.AB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "CaCO_{3}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000004",
+   "name": "Aragonite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Aragonit"
+    ],
+    "cs": [
+     "Aragonit"
+    ],
+    "de": [
+     "Aragonit"
+    ],
+    "en": [
+     "Aragonite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina aragonitu",
+    "code": "5.AB.15",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "CaCO_{3}",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000005",
+   "name": "Dolomite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Dolomit"
+    ],
+    "cs": [
+     "Dolomit"
+    ],
+    "de": [
+     "Dolomit"
+    ],
+    "en": [
+     "Dolomite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Perlspat",
+    "Rautenspat",
+    "Dolomitspat"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina dolomitu",
+    "code": "5.AB.10",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "CaMg(CO_{3})_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3,5 – 4",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "ambiguity": "Názov dolomit sa používa aj pre horninu. Tento záznam opisuje iba minerál.",
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000006",
+   "name": "Siderite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Siderit"
+    ],
+    "cs": [
+     "Siderit"
+    ],
+    "de": [
+     "Siderit"
+    ],
+    "en": [
+     "Siderite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Ocieľok",
+    "Ocelek",
+    "Spateisenstein",
+    "Eisenspat",
+    "Chalybit"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina kalcitu",
+    "code": "5.AB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "FeCO_{3}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000007",
+   "name": "Malachite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Malachit"
+    ],
+    "cs": [
+     "Malachit"
+    ],
+    "de": [
+     "Malachit"
+    ],
+    "en": [
+     "Malachite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia",
+     "mineralienatlas"
+    ]
+   },
+   "synonyms": [
+    "Skalní zeleň",
+    "Kupferspat",
+    "Mountain Green",
+    "Atlas Ore",
+    "Green Carbonate of Copper",
+    "Molochites"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.B",
+    "subclass_name": "Karbonáty s ďalšími aniónmi, bez vody",
+    "group_name": "skupina malachitu",
+    "code": "5.BA.10",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "Cu_{2}(CO_{3})(OH)_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3,5 – 4",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "older_classification": {
+    "system": "Systematika Lapis",
+    "code": "V/C.01-020",
+    "source": "mineralienatlas"
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000008",
+   "name": "Azurite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Azurit"
+    ],
+    "cs": [
+     "Azurit"
+    ],
+    "de": [
+     "Azurit"
+    ],
+    "en": [
+     "Azurite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Kupferlasur",
+    "Chessylith",
+    "Armenierstein",
+    "Lapis armenius"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.B",
+    "subclass_name": "Karbonáty s ďalšími aniónmi, bez vody",
+    "group_name": "skupina azuritu",
+    "code": "5.BA.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "Cu_{3}(CO_{3})_{2}(OH)_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3,5 – 4",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000009",
+   "name": "Pyrite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Pyrit"
+    ],
+    "cs": [
+     "Pyrit"
+    ],
+    "de": [
+     "Pyrit"
+    ],
+    "en": [
+     "Pyrite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Kyz železný",
+    "Železný pyrit",
+    "Zlato hlupáků",
+    "Zlato bláznů",
+    "Eisenkies",
+    "Narrengold"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "2",
+    "class_name": "Sulfidy a sulfosoli",
+    "subclass": "2.E",
+    "subclass_name": "Sulfidy kovov s pomerom kov : síra = 1 : 2 a s vyšším podielom síry",
+    "group_name": "skupina pyritu",
+    "code": "2.EB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified",
+    "note": "Webmineral používa jemnejšie členenie 2.EB.05a."
+   },
+   "formula": {
+    "value": "FeS_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "6,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000010",
+   "name": "Chalcopyrite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Chalkopyrit"
+    ],
+    "cs": [
+     "Chalkopyrit"
+    ],
+    "de": [
+     "Chalkopyrit"
+    ],
+    "en": [
+     "Chalcopyrite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Kupferkies",
+    "Gelbkupfererz"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "2",
+    "class_name": "Sulfidy a sulfosoli",
+    "subclass": "2.C",
+    "subclass_name": "Sulfidy kovov s pomerom kov : síra = 1 : 1 a podobným",
+    "group_name": "skupina chalkopyritu",
+    "code": "2.CB.10",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified",
+    "note": "Webmineral používa jemnejšie členenie 2.CB.10a."
+   },
+   "formula": {
+    "value": "CuFeS_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "tetragonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000011",
+   "name": "Galena",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Galenit"
+    ],
+    "cs": [
+     "Galenit"
+    ],
+    "de": [
+     "Galenit"
+    ],
+    "en": [
+     "Galena"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Leštěnec olovnatý",
+    "Blejno olověné",
+    "Bleiglanz"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "2",
+    "class_name": "Sulfidy a sulfosoli",
+    "subclass": "2.C",
+    "subclass_name": "Sulfidy kovov s pomerom kov : síra = 1 : 1 a podobným",
+    "group_name": "skupina galenitu",
+    "code": "2.CD.10",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "PbS",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "2,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000012",
+   "name": "Sphalerite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Sfalerit"
+    ],
+    "cs": [
+     "Sfalerit"
+    ],
+    "de": [
+     "Sphalerit"
+    ],
+    "en": [
+     "Sphalerite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Blejno zinkové",
+    "Zinkové blejno",
+    "Zinkblende"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "2",
+    "class_name": "Sulfidy a sulfosoli",
+    "subclass": "2.C",
+    "subclass_name": "Sulfidy kovov s pomerom kov : síra = 1 : 1 a podobným",
+    "group_name": "skupina sfaleritu",
+    "code": "2.CB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified",
+    "note": "Webmineral používa jemnejšie členenie 2.CB.05a."
+   },
+   "formula": {
+    "value": "(Zn,Fe)S",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified",
+    "note": "Zápis (Zn,Fe) znamená, že časť zinku môže nahrádzať železo."
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3,5 – 4",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000013",
+   "name": "Cinnabar",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Cinabarit"
+    ],
+    "cs": [
+     "Cinabarit"
+    ],
+    "de": [
+     "Cinnabarit"
+    ],
+    "en": [
+     "Cinnabar"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Rumelka",
+    "Cinnabarit",
+    "Rumělka",
+    "Cinobr",
+    "Zinnabarit",
+    "Merkurblende"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "2",
+    "class_name": "Sulfidy a sulfosoli",
+    "subclass": "2.C",
+    "subclass_name": "Sulfidy kovov s pomerom kov : síra = 1 : 1 a podobným",
+    "group_name": "skupina cinabaritu",
+    "code": "2.CD.25",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Zdroje sa líšia: Mineralienatlas uvádza 2.CD.25, Webmineral 2.CD.15a. Trieda aj podtrieda sa zhodujú.",
+    "variants": [
+     {
+      "source": "mineralienatlas",
+      "code": "2.CD.25"
+     },
+     {
+      "source": "webmineral",
+      "code": "2.CD.15a"
+     }
+    ]
+   },
+   "formula": {
+    "value": "HgS",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "2 – 2,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000014",
+   "name": "Stibnite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Antimonit"
+    ],
+    "cs": [
+     "Antimonit"
+    ],
+    "de": [
+     "Stibnit"
+    ],
+    "en": [
+     "Stibnite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Stibnit",
+    "Leštěnec antimonový",
+    "Antimonglanz",
+    "Antimonit",
+    "Grauspießglanz"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "2",
+    "class_name": "Sulfidy a sulfosoli",
+    "subclass": "2.D",
+    "subclass_name": "Sulfidy kovov s pomerom kov : síra = 3 : 4 a 2 : 3",
+    "group_name": "skupina antimonitu",
+    "code": "2.DB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified",
+    "note": "Webmineral používa jemnejšie členenie 2.DB.05a."
+   },
+   "formula": {
+    "value": "Sb_{2}S_{3}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "2",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000015",
+   "name": "Halite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Halit"
+    ],
+    "cs": [
+     "Halit"
+    ],
+    "de": [
+     "Halit"
+    ],
+    "en": [
+     "Halite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Kamenná sůl",
+    "Sůl kamenná"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "3",
+    "class_name": "Halogenidy",
+    "subclass": "3.A",
+    "subclass_name": "Jednoduché halogenidy bez vody",
+    "group_name": "skupina halitu",
+    "code": "3.AA.20",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "NaCl",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000016",
+   "name": "Fluorite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Fluorit"
+    ],
+    "cs": [
+     "Fluorit"
+    ],
+    "de": [
+     "Fluorit"
+    ],
+    "en": [
+     "Fluorite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Kazivec",
+    "Flussspat",
+    "Flußspat"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "3",
+    "class_name": "Halogenidy",
+    "subclass": "3.A",
+    "subclass_name": "Jednoduché halogenidy bez vody",
+    "group_name": "skupina fluoritu",
+    "code": "3.AB.25",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "CaF_{2}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "4",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000017",
+   "name": "Hematite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Hematit"
+    ],
+    "cs": [
+     "Hematit"
+    ],
+    "de": [
+     "Hämatit"
+    ],
+    "en": [
+     "Hematite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Krveľ",
+    "Krevel",
+    "Eisenglanz",
+    "Roteisenstein",
+    "Roteisenerz",
+    "Blutstein",
+    "Haematit"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "4",
+    "class_name": "Oxidy a hydroxidy",
+    "subclass": "4.C",
+    "subclass_name": "Pomer kov : kyslík = 2 : 3, 3 : 5 a podobný",
+    "group_name": "skupina korundu",
+    "code": "4.CB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "Fe_{2}O_{3}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "6,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000018",
+   "name": "Magnetite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Magnetit"
+    ],
+    "cs": [
+     "Magnetit"
+    ],
+    "de": [
+     "Magnetit"
+    ],
+    "en": [
+     "Magnetite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Magnetovec",
+    "Magneteisen",
+    "Magneteisenstein",
+    "Magneteisenerz"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "4",
+    "class_name": "Oxidy a hydroxidy",
+    "subclass": "4.B",
+    "subclass_name": "Pomer kov : kyslík = 3 : 4 a podobný",
+    "group_name": "skupina spinelu",
+    "code": "4.BB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "Fe^{2+}Fe^{3+}_{2}O_{4}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "5,5 – 6",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000019",
+   "name": "Goethite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Goethit"
+    ],
+    "cs": [
+     "Goethit"
+    ],
+    "de": [
+     "Goethit"
+    ],
+    "en": [
+     "Goethite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Nadeleisenerz"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "4",
+    "class_name": "Oxidy a hydroxidy",
+    "subclass": "4.F",
+    "subclass_name": "Hydroxidy (bez vanádu a uránu)",
+    "group_name": "skupina diasporu",
+    "code": "4.FD.10",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "α-Fe^{3+}O(OH)",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000020",
+   "name": "Baryte",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Baryt"
+    ],
+    "cs": [
+     "Baryt"
+    ],
+    "de": [
+     "Baryt"
+    ],
+    "en": [
+     "Baryte"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia",
+     "webmineral"
+    ]
+   },
+   "synonyms": [
+    "Ťaživec",
+    "Barit",
+    "Těživec",
+    "Schwerspat",
+    "Barite"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "7",
+    "class_name": "Sulfáty (vrátane chromátov, molybdátov a volfrámanov)",
+    "subclass": "7.A",
+    "subclass_name": "Sulfáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina barytu",
+    "code": "7.AD.35",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "BaSO_{4}",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "3 – 3,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "source_names": {
+    "webmineral": "Barite"
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000021",
+   "name": "Gypsum",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Sadrovec"
+    ],
+    "cs": [
+     "Sádrovec"
+    ],
+    "de": [
+     "Gips"
+    ],
+    "en": [
+     "Gypsum"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Gipsspat"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "7",
+    "class_name": "Sulfáty (vrátane chromátov, molybdátov a volfrámanov)",
+    "subclass": "7.C",
+    "subclass_name": "Sulfáty bez ďalších aniónov, s vodou",
+    "group_name": "skupina sadrovca",
+    "code": "7.CD.40",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "CaSO_{4}·2H_{2}O",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "2",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  },
+  {
+   "id": "MIN000022",
+   "name": "Torbernite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Torbernit"
+    ],
+    "cs": [
+     "Torbernit"
+    ],
+    "de": [
+     "Torbernit"
+    ],
+    "en": [
+     "Torbernite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Chalkolit",
+    "Chalkolith",
+    "Kupferuranglimmer"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "8",
+    "class_name": "Fosfáty, arzenáty a vanadáty",
+    "subclass": "8.E",
+    "subclass_name": "Uranylové fosfáty a arzenáty",
+    "group_name": "skupina autunitu",
+    "code": "8.EB.05",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "formula": {
+    "value": "Cu(UO_{2})_{2}(PO_{4})_{2}·12H_{2}O",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Zdroje sa líšia v obsahu vody: Mineralienatlas uvádza 12 H₂O, Webmineral 8 – 12 H₂O."
+   },
+   "crystal_system": {
+    "value": "tetragonálna",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "status": "verified"
+   },
+   "hardness": {
+    "value": "2 – 2,5",
+    "sources": [
+     "webmineral"
+    ],
+    "status": "partial",
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-28"
+  }
+ ]
 }
-
