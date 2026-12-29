@@ -36,19 +36,39 @@
 
     <section id="result" class="panel hidden">
       <div class="result-head"><div><span id="kind" class="eyebrow">Výsledok vyhľadávania</span><h2 id="canonical">—</h2></div><button id="saveBtn" class="secondary" type="button">☆ Uložiť</button></div>
+      <div id="specimenBlock" class="field hidden">
+        <span class="field-label">Moje vzorky (<span id="specimenCount">0</span>)</span>
+        <p id="specimenHint" class="hint">Vyber vzorku, ktorú chceš zobraziť.</p>
+        <div id="specimenTabs" class="sources"></div>
+        <div id="specimenDetail" class="specimen">
+          <h3 id="specimenTitle">Vzorka 1</h3>
+          <span class="field-label">Fotografie vzorky</span>
+          <div id="photoGallery"></div>
+          <div class="sources">
+            <button id="addPhoto" type="button">+ Pridať fotografiu</button>
+            <button id="takePhoto" class="secondary hidden" type="button">Odfotiť</button>
+          </div>
+          <label class="check"><input id="keepOriginal" type="checkbox"> <span>Uložiť aj originál (zaberie viac miesta a môže obsahovať polohu GPS)</span></label>
+          <input id="photoFiles" type="file" accept="image/*,.heic,.heif" multiple hidden>
+          <input id="photoCamera" type="file" accept="image/*" capture="environment" hidden>
+          <div id="mine" class="field hidden specimen-mine"><span class="field-label">Moje údaje (neoverené, vidíš ich len ty)</span><p id="mineText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></div>
+        </div>
+        <button id="addSpecimen" class="text-btn" type="button">+ Pridať ďalšiu vzorku</button>
+      </div>
       <div class="field"><span class="field-label">Zadaný názov</span><p id="entered">—</p></div>
       <div id="namesField" class="field hidden"><span class="field-label">Názvy</span><div id="names"></div></div>
       <div class="field"><span class="field-label">Strunzova klasifikácia</span><div id="strunz">—</div></div>
       <div class="field"><span id="noteLabel" class="field-label">Charakteristika</span><div id="note">—</div></div>
       <div class="field"><span class="field-label">Chemický vzorec</span><div id="formula">—</div></div>
-      <div id="mine" class="field hidden"><span class="field-label">Moje údaje (neoverené, vidíš ich len ty)</span><p id="mineText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></div>
       <div class="notice"><strong>Pôvod údajov:</strong> <span id="origin"></span></div>
       <h3>Kde si údaje overiť</h3>
       <p class="hint" style="margin:0 0 8px">Externé stránky na vlastnú kontrolu.</p>
       <div id="sources" class="sources"></div>
-      <details>
+      <details id="editDetails">
         <summary>Moje údaje a poznámka</summary>
         <form id="editForm" class="edit-form">
+          <label>Lokalita<input id="editLocality" placeholder="Napr. Ľubietová, Podlipa"></label>
+          <label>Dátum získania<input id="editAcquired" placeholder="Napr. 12. 5. 2019, máj 2019 alebo 2019"></label>
           <label>Vlastný názov (nepovinné)<input id="editCanonical"></label>
           <label>Strunzova klasifikácia<input id="editStrunz" placeholder="Napr. 9.ED.20 – Silikáty"></label>
           <label>Moja poznámka<textarea id="editNote" rows="3"></textarea></label>
@@ -60,6 +80,7 @@
 
     <section class="panel">
       <div class="section-head"><h2>Moje uložené nerasty</h2><button id="clearSaved" class="text-btn" type="button">Vymazať zoznam</button></div>
+      <p id="savedCount" class="hint" style="margin:0 0 6px"></p>
       <div id="savedList" class="saved-list"><p class="muted">Zatiaľ nemáš uložené žiadne nerasty.</p></div>
     </section>
 
@@ -71,17 +92,46 @@
 
     <section class="panel">
       <h2>Záloha</h2>
-      <p class="hint" style="margin:0 0 12px">Zbierka je uložená iba v tomto zariadení. Zálohu si pravidelne ulož aj mimo telefónu. Obnova záznamy iba pridáva a dopĺňa, súčasné nemaže.</p>
+      <p class="hint" style="margin:0 0 12px">Zbierka aj fotografie sú uložené iba v tomto zariadení. Zálohu si pravidelne ulož aj mimo telefónu. Obnova záznamy iba pridáva a dopĺňa, súčasné nemaže.</p>
       <div class="sources">
-        <button id="exportBtn" type="button">Vytvoriť zálohu (JSON)</button>
+        <button id="fullExportBtn" type="button">Kompletná záloha s fotografiami (ZIP)</button>
+        <button id="exportBtn" class="secondary" type="button">Záloha bez fotografií (JSON)</button>
         <button id="importBtn" class="secondary" type="button">Obnoviť zo zálohy</button>
         <button id="undoBtn" class="secondary hidden" type="button">Vrátiť späť</button>
       </div>
-      <input id="importFile" type="file" accept=".json,application/json" hidden>
+      <input id="importFile" type="file" accept=".zip,.json,application/zip,application/json" hidden>
+      <p id="lastFullExport" class="hint"></p>
       <p id="lastExport" class="hint"></p>
+      <p id="storageInfo" class="hint"></p>
+      <details id="trashBox" class="hidden">
+        <summary id="trashTitle">Kôš</summary>
+        <p class="hint">Vzorky a fotografie sa po 30 dňoch zmažú natrvalo. Zálohy obsah koša neobsahujú.</p>
+        <div id="trashList" class="saved-list"></div>
+      </details>
     </section>
     <p class="foot">MineralClass <span id="version"></span> · Pomôcka pre súkromnú mineralogickú zbierku</p>
   </main>
+  <dialog id="viewer" aria-label="Fotografia vzorky">
+    <div class="viewer-bar"><span id="viewerCount"></span><button id="viewerClose" type="button">Zavrieť</button></div>
+    <div id="viewerStage"></div>
+    <button id="viewerPrev" class="viewer-step" type="button" aria-label="Predchádzajúca fotografia">‹</button>
+    <button id="viewerNext" class="viewer-step" type="button" aria-label="Nasledujúca fotografia">›</button>
+    <details>
+      <summary>Popis a úpravy</summary>
+      <input id="viewerText" maxlength="300" aria-label="Popis fotografie" placeholder="Popis, napr. Detail kryštálov" list="photoTexts">
+      <datalist id="photoTexts"><option>Celkový pohľad</option><option>Detail kryštálov</option><option>Zadná strana vzorky</option><option>Detail minerálnej asociácie</option><option>Pôvodný štítok</option></datalist>
+      <div class="viewer-tools">
+        <button id="viewerMain" type="button">★ Nastaviť ako hlavnú</button>
+        <button id="viewerEarlier" type="button">← Posunúť skôr</button>
+        <button id="viewerLater" type="button">Posunúť neskôr →</button>
+        <button id="viewerOriginal" type="button">Stiahnuť originál</button>
+        <button id="viewerNoOriginal" type="button">Zmazať iba originál</button>
+        <button id="viewerDelete" type="button">Odstrániť</button>
+      </div>
+      <p id="viewerInfo"></p>
+    </details>
+  </dialog>
+  <script src="photos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

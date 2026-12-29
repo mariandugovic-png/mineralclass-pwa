@@ -1,12 +1,13 @@
 // Pri každej zmene súborov aplikácie zvýš číslo verzie.
-// Používateľská zbierka je v localStorage a tento súbor sa jej nedotýka.
+// Používateľská zbierka je v localStorage, fotografie v IndexedDB a tento súbor sa ich nedotýka.
 const PREFIX = "mineralclass-";
-const CACHE = PREFIX + "v6";
+const CACHE = PREFIX + "v7";
 
 const CORE = [
   "./",
   "./index.html",
   "./styles.css",
+  "./photos.js",
   "./app.js",
   "./minerals.json",
   "./manifest.webmanifest",
