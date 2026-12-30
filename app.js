@@ -1,6 +1,6 @@
 "use strict";
 
-/* MineralClass 1.4.0
+/* MineralClass 1.4.1
  *
  * ULOŽENÉ ÚDAJE V ZARIADENÍ (localStorage)
  *  mineralclass-saved-v1       pôvodný zoznam zo staršej verzie. Táto verzia ho
@@ -11,7 +11,7 @@
  *  mineralclass-last-export    dátum poslednej vytvorenej zálohy
  */
 
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.4.1";
 const KEY_V1 = "mineralclass-saved-v1";
 const KEY_V1_SEEN = "mineralclass-saved-v1-seen";
 const KEY_V2 = "mineralclass-collection-v2";
@@ -53,12 +53,19 @@ const newId = () =>
   globalThis.crypto?.randomUUID?.() ||
   "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
 
+// Písmená, ktoré sa samotným odstránením diakritiky nezmenia.
+const SPECIAL_LETTERS = {
+  "ł": "l", "ø": "o", "đ": "d", "æ": "ae", "œ": "oe",
+  "’": "'", "‘": "'", "´": "'", "`": "'", "–": "-", "—": "-"
+};
+
 function normalizeName(s) {
   return String(s || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/ß/g, "ss")
+    .replace(/[łøđæœ’‘´`–—]/g, x => SPECIAL_LETTERS[x])
     .trim()
     .replace(/\s+/g, " ");
 }
@@ -115,6 +122,12 @@ const TYPES = {
     message: "Odroda, nie samostatný minerál. Vzorec a zaradenie patria základnému minerálu." },
   group: { kind: "Skupina minerálov", tag: "skupina",
     message: "Skupina príbuzných minerálov, nie jeden minerál. Presný minerál treba určiť samostatne." },
+  mineraloid: { kind: "Mineraloid", tag: "mineraloid",
+    message: "Mineraloid: prírodná látka bez pravidelnej kryštálovej stavby, preto nejde o minerál v užšom zmysle." },
+  tektite: { kind: "Tektit – prírodné sklo, nie minerál", tag: "tektit",
+    message: "Tektit: prírodné sklo z dopadu meteoritu. Vzorec ani Strunzov kód nemá." },
+  earth: { kind: "Zemina alebo usadenina, nie minerál", tag: "zemina",
+    message: "Zemina alebo usadenina, zmes viacerých zložiek. Vzorec ani Strunzov kód nemá." },
   mixture: { kind: "Zmes minerálov", tag: "zmes",
     message: "Nejde o samostatný minerál." },
   rock: { kind: "Hornina, nie minerál", tag: "hornina",
@@ -123,6 +136,16 @@ const TYPES = {
     message: "Prírodné sklo, nie minerál. Vzorec ani Strunzov kód preto nemá." },
   term: { kind: "Všeobecný pojem", tag: "pojem",
     message: "Všeobecný pojem, nie názov minerálu." }
+};
+// Druh podľa Wikipédie. Vždy ide iba o možnosť, nie o potvrdený údaj.
+const NATURES = {
+  mineral: "Možný minerál – nepotvrdené",
+  variety: "Možná odroda minerálu – nepotvrdené",
+  mineraloid: "Možný mineraloid – nepotvrdené",
+  tektite: "Možný tektit – nepotvrdené",
+  glass: "Možné prírodné sklo – nepotvrdené",
+  earth: "Možná zemina alebo usadenina – nepotvrdené",
+  rock: "Možná hornina – nepotvrdené"
 };
 const typeOf = mineral => TYPES[mineral.type] || TYPES.mineral;
 
@@ -153,8 +176,26 @@ const mineralNames = mineral => [
   ...Object.values(mineral.names || {}).flat()
 ].map(normalizeName).filter(Boolean);
 
+// „Meď (minerál)“ a „Celestine (mineral)“ sú to isté ako „meď“ a „celestine“.
+const withoutNote = name => String(name || "").replace(
+  /\s*\((minerál|mineral|nerast|nerost|hornina|gem|gemstone|kremeň|quartz)\)\s*$/i, "");
+
 const findAllByName = (minerals, name) =>
-  minerals.filter(m => mineralNames(m).includes(normalizeName(name)));
+  minerals.filter(m => mineralNames(m).includes(normalizeName(withoutNote(name))));
+
+// Zjednotí rozdiely v zápise medzi jazykmi: Zircon = Zirkón, Rhodochrosite = Rodochrozit,
+// Coelestin = Celestín, „opál drahý“ = „drahý opál“. Zhoda sa vždy iba ponúkne.
+const looseName = name => normalizeName(withoutNote(name))
+  .split(/[^a-z0-9]+/)
+  .filter(Boolean)
+  .map(word => word
+    .replace(/[ao]e/g, "e").replace(/ue/g, "u")
+    .replace(/ph/g, "f").replace(/([tr])h/g, "$1").replace(/ch|c|q/g, "k").replace(/ku(?=[aeio])/g, "kv")
+    .replace(/w/g, "v").replace(/y/g, "i").replace(/z/g, "s")
+    .replace(/(.)\1+/g, "$1")
+    .replace(/(it|in|id|ol|as)e$/, "$1").replace(/ith$/, "it"))
+  .sort()
+  .join(" ");
 
 // Vráti minerál iba vtedy, keď názov patrí práve jednému.
 function findByName(minerals, name) {
@@ -179,15 +220,17 @@ function typoCount(a, b) {
 
 // Podobné názvy: najprv čiastočná zhoda, potom preklepy. Nič sa nevyberá samo.
 function findSimilar(minerals, name) {
-  const q = normalizeName(name);
+  const q = normalizeName(withoutNote(name));
   if (q.length < 3) return [];
+  const loose = looseName(name);
   const allowed = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
 
   return minerals
     .map(mineral => {
       const names = mineralNames(mineral);
       const score = Math.min(...names.map(n =>
-        n.startsWith(q) ? 0
+        looseName(n) === loose ? -1
+          : n.startsWith(q) ? 0
           : n.includes(q) ? 1
           : Math.abs(n.length - q.length) <= allowed && typoCount(n, q) <= allowed
             ? 1 + typoCount(n, q) : 99
@@ -240,6 +283,7 @@ function makeRecord(data) {
     },
     info: {
       kind: info.kind === "candidate" ? "candidate" : "own",
+      ...Object.hasOwn(NATURES, info.nature) && { nature: info.nature },
       description: text(info.description),
       sourceTitle: text(info.sourceTitle),
       // Zo zálohy sa prijme iba odkaz na Wikipédiu, nič iné.
@@ -610,6 +654,7 @@ function recordView(record) {
     uid: record.uid,
     databaseId: record.databaseId,
     name: record.name,
+    nature: record.info.nature,
     description: record.info.description,
     sourceTitle: record.info.sourceTitle,
     sourceUrl: record.info.sourceUrl
@@ -642,43 +687,173 @@ function findRecord(view, items = records()) {
   return specimens.length === 1 ? specimens[0] : null;
 }
 
-async function askWikipedia(name) {
-  const url = WIKI_PREFIX + "w/api.php?action=query&redirects=1" +
-    `&titles=${enc(name)}` +
-    "&prop=extracts|templates|pageprops|info&inprop=url" +
-    "&exintro=1&explaintext=1&exchars=1200" +
-    "&tltemplates=Template:Infobox%20mineral&ppprop=disambiguation" +
-    "&format=json&formatversion=2&origin=*";
+async function wikiQuery(language, parameters) {
+  const url = `https://${language}.wikipedia.org/w/api.php?action=query&` +
+    Object.entries({ ...parameters, format: "json", formatversion: 2, origin: "*" })
+      .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), WIKI_TIMEOUT_MS);
-  let data;
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw Error("HTTP " + response.status);
-    data = await response.json();
+    const data = await response.json();
+    if (data?.error || typeof data !== "object") throw Error("Neočakávaná odpoveď.");
+    return data.query || {};
   } finally {
     clearTimeout(timer);
   }
-
-  const page = data?.query?.pages?.[0];
-  if (data?.error || !page) throw Error("Neočakávaná odpoveď.");
-  if (page.missing || page.invalid) return { type: "missing" };
-  if (page.pageprops && "disambiguation" in page.pageprops) {
-    return { type: "ambiguous", title: page.title };
-  }
-  // Za možný minerál sa považuje iba článok s mineralogickou tabuľkou.
-  if (!page.templates?.length) return { type: "other", title: page.title };
-
-  return {
-    type: "mineral",
-    title: page.title,
-    extract: text(page.extract),
-    url: text(page.fullurl).startsWith(WIKI_PREFIX) ? page.fullurl : ""
-  };
 }
 
-// online = true: používateľ odmietol podobné názvy a chce hľadať na Wikipédii.
+// Nájde stránku pre zadaný názov aj po úprave písmen a presmerovaní.
+function resolvePage(query, title) {
+  let name = title;
+  let redirected = false;
+  for (const x of query.normalized || []) if (x.from === name) name = x.to;
+  for (let i = 0; i < 3; i++) {
+    const step = (query.redirects || []).find(x => x.from === name);
+    if (!step) break;
+    name = step.to;
+    redirected = true;
+  }
+  const page = (query.pages || []).find(x => x.title === name && !x.missing && !x.invalid);
+  return page ? { page, redirected } : null;
+}
+
+const ROCK_CATEGORIES = ["Igneous rocks", "Volcanic rocks", "Plutonic rocks", "Sedimentary rocks", "Metamorphic rocks"];
+const EARTH_CATEGORIES = ["Types of soil", "Sediments", "Clay"];
+const WIKI_CATEGORIES = [
+  "Tektites", "Mineraloids", "Glass in nature", ...EARTH_CATEGORIES, ...ROCK_CATEGORIES
+];
+
+// Čo článok anglickej Wikipédie opisuje. Prázdny text = nič z oblasti nerastov.
+function pageNature(page) {
+  const has = names => (page.categories || [])
+    .some(x => names.includes(x.title.replace(/^Category:/, "")));
+  const template = name => (page.templates || []).some(x => x.title === "Template:" + name);
+  const short = page.pageprops?.["wikibase-shortdesc"] || "";
+  const first = text(page.extract).split(/\.\s/)[0];
+  const intro = short + " " + first;
+  const mineral = template("Infobox mineral");
+  const rock = /\b(sedimentary|igneous|metamorphic|volcanic) rock\b|^rock (type|created|formed)\b/i;
+
+  if (has(["Tektites"]) || /\btektites?\b/i.test(intro)) return "tektite";
+  if (has(["Mineraloids"]) || /\bmineraloid\b/i.test(intro) ||
+      /classified as an? mineraloid/i.test(text(page.extract)) ||
+      (mineral && /\b(living|organic|resin|mollus[ck])/i.test(short))) return "mineraloid";
+  if (template("Infobox rock") || (!mineral &&
+      (has(["Igneous rocks", "Volcanic rocks", "Plutonic rocks"]) || rock.test(short)))) return "rock";
+  if (has(["Glass in nature"]) || /\b(volcanic|natural|silica) glass\b/i.test(short)) return "glass";
+  if (/\bvariet(y|ies)\b|\bform of\b/i.test(intro) && (mineral ||
+      /\b(mineral|quartz|chalcedony|beryl|corundum|opal|garnet|feldspar|calcite|tourmaline)\b/i.test(short))) {
+    return "variety";
+  }
+  if (mineral) return "mineral";
+  if (has(EARTH_CATEGORIES) || /\bearthy material\b|\bnatural soil\b/i.test(intro)) return "earth";
+  if (has(ROCK_CATEGORIES)) return "rock";
+  return "";
+}
+
+const englishPages = titles => wikiQuery("en", {
+  redirects: 1, titles: titles.join("|"),
+  prop: "extracts|templates|categories|pageprops|info", inprop: "url",
+  exintro: 1, explaintext: 1, exchars: 1200, exlimit: 20,
+  tltemplates: "Template:Infobox mineral|Template:Infobox rock", tllimit: 500,
+  clcategories: WIKI_CATEGORIES.map(x => "Category:" + x).join("|"), cllimit: 500,
+  ppprop: "wikibase-shortdesc|disambiguation"
+});
+
+const isAmbiguous = page => Boolean(page.pageprops && "disambiguation" in page.pageprops);
+
+const describePage = (page, path) => ({
+  title: page.title,
+  nature: isAmbiguous(page) ? "" : pageNature(page),
+  extract: text(page.extract),
+  url: text(page.fullurl).startsWith(WIKI_PREFIX) ? page.fullurl : "",
+  path
+});
+
+const WIKI_LANGUAGES = {
+  sk: { label: "slovenská", notes: ["minerál", "nerast"] },
+  cs: { label: "česká", notes: ["minerál", "nerost"] },
+  de: { label: "nemecká", notes: ["Mineral"] }
+};
+
+// Články s daným názvom v jednom jazyku a ich anglické náprotivky.
+async function otherLanguage(language, name) {
+  const { label, notes } = WIKI_LANGUAGES[language];
+  const common = { prop: "langlinks|pageprops", lllang: "en", lllimit: 500, ppprop: "disambiguation" };
+  const titles = [name, ...notes.map(x => `${name} (${x})`)];
+
+  const [exact, search] = await Promise.all([
+    wikiQuery(language, { ...common, redirects: 1, titles: titles.join("|") }),
+    // Vyhľadávanie nájde aj názov s inou diakritikou (Zirkon → Zirkón).
+    wikiQuery(language, {
+      ...common, generator: "search", gsrsearch: `intitle:"${name}"`, gsrlimit: 10, gsrnamespace: 0
+    })
+  ]);
+
+  const found = new Map();
+  const add = (page, redirected) => {
+    if (isAmbiguous(page) || found.has(page.title)) return;
+    found.set(page.title, {
+      local: page.title, english: page.langlinks?.[0]?.title || "",
+      path: `${label} Wikipédia „${page.title}“` + (redirected ? " (presmerovanie)" : "")
+    });
+  };
+  for (const title of titles) {
+    const hit = resolvePage(exact, title);
+    if (hit) add(hit.page, hit.redirected);
+  }
+  for (const page of search.pages || []) {
+    const base = page.title.replace(/\s*\([^()]*\)$/, "");
+    if (normalizeName(base) === normalizeName(name)) add(page, false);
+  }
+  return [...found.values()];
+}
+
+// Najprv anglická Wikipédia, potom slovenská, česká a nemecká cez jazykové prepojenia.
+async function searchWikipedia(input) {
+  const name = withoutNote(input).replace(/"/g, "").trim() || input;
+  const variants = [name, `${name} (mineral)`, `Native ${name.toLowerCase()}`];
+  const direct = await englishPages(variants);
+
+  const exact = resolvePage(direct, name);
+  for (const title of variants) {
+    const hit = resolvePage(direct, title);
+    if (!hit) continue;
+    const item = describePage(hit.page, hit.redirected
+      ? `Anglická Wikipédia presmerovala „${name}“ na článok „${hit.page.title}“. Môže ísť o iný názov, odrodu alebo širší pojem.` : "");
+    if (item.nature) return { type: "found", items: [item] };
+  }
+
+  const languages = Object.keys(WIKI_LANGUAGES);
+  const answers = await Promise.allSettled(languages.map(x => otherLanguage(x, name)));
+  const partial = answers.some(x => x.status === "rejected");
+  const links = answers.flatMap(x => x.status === "fulfilled" ? x.value : []);
+  const english = [...new Set(links.map(x => x.english).filter(Boolean))].slice(0, 20);
+
+  let items = [];
+  if (english.length) {
+    const pages = await englishPages(english);
+    const seen = new Set();
+    for (const title of english) {
+      const hit = resolvePage(pages, title);
+      if (!hit || seen.has(hit.page.title)) continue;
+      seen.add(hit.page.title);
+      const from = links.filter(x => x.english === title).map(x => x.path);
+      const item = describePage(hit.page,
+        `Nájdené cez jazykové prepojenie: ${from.join(", ")} → anglická „${hit.page.title}“.`);
+      if (item.nature) items.push(item);
+    }
+  }
+  if (items.length) return { type: "found", items, partial };
+
+  const other = exact && !isAmbiguous(exact.page) ? exact.page.title : links[0]?.local;
+  if (exact && isAmbiguous(exact.page) && !links.length) return { type: "ambiguous", partial };
+  return other ? { type: "other", title: other, partial } : { type: "missing", partial };
+}
+
 async function lookup(input, online = false) {
   const name = input.trim();
   const number = ++lookupNumber;
@@ -735,11 +910,11 @@ async function lookup(input, online = false) {
     return;
   }
 
-  showMessage("Vo vlastnej databáze sa nenašiel. Skúšam Wikipédiu…");
+  showMessage("Vo vlastnej databáze sa nenašiel. Skúšam Wikipédiu v štyroch jazykoch…");
 
   let found;
   try {
-    found = await askWikipedia(name);
+    found = await searchWikipedia(name);
   } catch (error) {
     console.warn("Wikipédia:", error);
     show(plainView("unconfirmed", name), navigator.onLine
@@ -747,33 +922,58 @@ async function lookup(input, online = false) {
       : "Pripojenie sa prerušilo, názov sa preto nepodarilo overiť. Skús to po pripojení na internet.", true);
     return;
   }
+  if (number !== lookupNumber) return;
 
-  // Wikipédia presmerovala na minerál, ktorý v databáze máme (napr. ľudový názov).
-  const known = found.type === "mineral" &&
-    findByName(minerals, found.title.replace(/ \(mineral\)$/, ""));
-  if (known) {
-    if (number !== lookupNumber) return;
-    showCandidates([known], name, false);
-    showMessage(`Wikipédia pod názvom „${name}“ vedie článok „${found.title}“. Môže ísť o iný názov alebo odrodu tohto minerálu:`);
+  const candidateView = item => plainView("candidate", name, {
+    name: item.title,
+    nature: item.nature,
+    description: item.extract,
+    sourceTitle: item.title,
+    sourceUrl: item.url,
+    path: item.path
+  });
+  const candidateMessage = item =>
+    `${NATURES[item.nature]}. ${item.path} Údaj je iba z Wikipédie, nie je v našej databáze a treba ho overiť v odbornom zdroji.`
+      .replace(". .", ".").replace(/ {2,}/g, " ");
+
+  if (found.type === "found") {
+    // Články o nerastoch, ktoré v databáze máme (napr. ľudový alebo cudzojazyčný názov).
+    const known = [];
+    const extra = [];
+    for (const item of found.items) {
+      const mineral = findByName(minerals, item.title);
+      if (mineral) {
+        if (!known.includes(mineral)) known.push(mineral);
+      } else extra.push(item);
+    }
+    if (known.length || extra.length > 1) {
+      showCandidates(known, name, false, extra.map(item => ({
+        label: `${item.title} – ${NATURES[item.nature].toLowerCase()}`,
+        run: () => {
+          $("candidates").classList.add("hidden");
+          show(candidateView(item), candidateMessage(item));
+        }
+      })));
+      showMessage(extra.length || known.length > 1
+        ? `Názvu „${name}“ podľa Wikipédie zodpovedá viac nerastov. Vyber správny.`
+        : `Wikipédia pod názvom „${name}“ vedie článok „${found.items[0].title}“. Môže ísť o iný názov alebo odrodu tohto nerastu:`);
+      return;
+    }
+    show(candidateView(extra[0]), candidateMessage(extra[0]));
     return;
   }
 
-  if (found.type === "mineral") {
-    show(plainView("candidate", name, {
-      name: found.title,
-      description: found.extract,
-      sourceTitle: found.title,
-      sourceUrl: found.url
-    }), "Možný minerál podľa anglickej Wikipédie. Nie je v našej databáze a treba ho overiť v odbornom zdroji.");
-  } else if (found.type === "ambiguous") {
+  const partial = found.partial
+    ? " Niektoré jazykové verzie Wikipédie neodpovedali, skús to neskôr znova." : "";
+  if (found.type === "ambiguous") {
     show(plainView("unconfirmed", name),
-      `Názov „${name}“ má viac významov, minerál sa preto neurčil. Skús presnejší anglický názov.`, true);
+      `Názov „${name}“ má viac významov, nerast sa preto neurčil. Skús presnejší názov.` + partial, true);
   } else if (found.type === "other") {
     show(plainView("unconfirmed", name),
-      `Minerál „${name}“ sa nenašiel. Wikipédia pod týmto názvom vedie článok „${found.title}“, ktorý nie je označený ako minerál – môže ísť o horninu alebo iný pojem. Skús anglický názov minerálu.`, true);
+      `Nerast „${name}“ sa nenašiel. Wikipédia pod týmto názvom vedie článok „${found.title}“, ktorý neoznačuje ako minerál, sklo, horninu ani zeminu.` + partial, true);
   } else {
     show(plainView("unconfirmed", name),
-      `Minerál „${name}“ sa nenašiel. Skontroluj pravopis alebo skús anglický názov.`, true);
+      `Nerast „${name}“ sa nenašiel v slovenskej, českej, nemeckej ani anglickej Wikipédii. Skontroluj pravopis.` + partial, true);
   }
 }
 
@@ -827,7 +1027,7 @@ function appendStatus(parent, data, mineral) {
   if (data?.note) parent.append(element("div", "proof", data.note));
 }
 
-function showCandidates(minerals, name, offerOnline = true) {
+function showCandidates(minerals, name, offerOnline = true, extra = []) {
   const box = $("candidateList");
   box.innerHTML = "";
 
@@ -835,6 +1035,12 @@ function showCandidates(minerals, name, offerOnline = true) {
     const button = element("button", "secondary", listName(mineral));
     button.type = "button";
     button.onclick = () => openMineral(mineral, name);
+    box.append(button);
+  }
+  for (const item of extra) {
+    const button = element("button", "secondary", item.label);
+    button.type = "button";
+    button.onclick = item.run;
     box.append(button);
   }
   if (offerOnline) {
@@ -931,10 +1137,12 @@ function sourceLinks(view) {
   const q = enc(view.name);
   // Odroda má odborné stránky pod základným minerálom, hornina ich nemá.
   const base = view.mineral && (findById(view.mineral.parent_id) || view.mineral);
-  const hasPages = !base || base.type === "mineral";
+  const hasPages = !base || ["mineral", "mineraloid"].includes(base.type) && Boolean(base.strunz);
   box.innerHTML = "";
 
-  addLink(box, "Mindat", `https://www.mindat.org/search.php?search=${q}`);
+  const mindatId = /^\d+$/.test(view.mineral?.mindat_id || "") && view.mineral.mindat_id;
+  addLink(box, "Mindat", mindatId ? `https://www.mindat.org/min-${mindatId}.html`
+    : `https://www.mindat.org/search.php?search=${q}`);
   // Webmineral má stránky len podľa anglických názvov minerálov.
   if (base && hasPages) {
     addLink(box, "Webmineral", sourceUrl("webmineral", base) || "https://webmineral.com/");
@@ -960,7 +1168,7 @@ function renderOrigin(view) {
     box.append("Názov a opis: anglická Wikipédia, článok ");
     if (view.sourceUrl) addLink(box, `„${view.sourceTitle}“`, view.sourceUrl);
     else box.append(`„${view.sourceTitle || view.name}“`);
-    box.append(". Môže ísť aj o skupinu minerálov, odrodu alebo mineraloid. Strunzovo zaradenie a vzorec aplikácia z Wikipédie nepreberá.");
+    box.append(`. ${view.path || ""} Zaradenie je iba odhad podľa Wikipédie. Strunzovo zaradenie a vzorec aplikácia z Wikipédie nepreberá.`);
   } else if (view.kind === "own") {
     box.append("Vlastný záznam v tvojej zbierke. Názov nie je potvrdený odbornou databázou.");
   } else {
@@ -1072,7 +1280,7 @@ function render() {
   const user = record?.user || { name: "", strunz: "", note: "", formula: "" };
 
   $("result").classList.remove("hidden");
-  $("kind").textContent = view.mineral ? typeOf(view.mineral).kind : KIND_LABELS[view.kind];
+  $("kind").textContent = view.mineral ? typeOf(view.mineral).kind : view.kind === "candidate" && NATURES[view.nature] || KIND_LABELS[view.kind];
   $("canonical").textContent =
     view.mineral ? displayName(view.mineral) : user.name || view.name;
   $("entered").textContent = view.entered;
@@ -1262,6 +1470,7 @@ function saveCurrent(user = null, place = null) {
     name: current.name,
     info: {
       kind: current.kind,
+      nature: current.nature,
       description: current.kind === "candidate" ? current.description : "",
       sourceTitle: current.sourceTitle,
       sourceUrl: current.sourceUrl

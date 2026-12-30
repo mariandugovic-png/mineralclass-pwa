@@ -1,8 +1,8 @@
 {
  "database_name": "MineralClass",
  "schema_version": 2,
- "database_version": "3.0",
- "last_updated": "2026-12-28",
+ "database_version": "3.1",
+ "last_updated": "2026-12-30",
  "sources": {
   "mineralienatlas": {
    "name": "Mineralienatlas",
@@ -23,9 +23,24 @@
    "name": "zoznam zberateľa",
    "url": null,
    "accessed": "2026-12-28"
+  },
+  "gemdat": {
+   "name": "Gemdat",
+   "url": "https://www.gemdat.org/gem-{name}.html",
+   "accessed": "2026-12-30"
+  },
+  "harbowo2021": {
+   "name": "Harbowo a kol. (2021), abstrakt",
+   "url": "https://www.sciencegate.app/keyword/450875",
+   "accessed": "2026-12-30"
   }
  },
  "changelog": [
+  {
+   "version": "3.1",
+   "date": "2026-12-30",
+   "changes": "Doplnené MIN000096 – MIN000158. Nové druhy: mineraloid, tektit, zemina. Zlato, babingtonit a mimetit potvrdené druhým zdrojom. Opál označený ako mineraloid, vltavín ako tektit. Billitonit: zaradenie potvrdené dvoma zdrojmi."
+  },
   {
    "version": "3.0",
    "date": "2026-12-28",
@@ -2110,29 +2125,29 @@
     "class_name": "Silikáty a germanáty",
     "subclass": "9.D",
     "subclass_name": "Inosilikáty (reťazové a pásové)",
-    "group_name": "",
+    "group_name": "skupina rodonitu",
     "code": "9.DK.05",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "formula": {
     "value": "Ca_{2}(Fe^{2+},Mn)Fe^{3+}Si_{5}O_{14}(OH)",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "crystal_system": {
     "value": "triklinická",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "hardness": {
     "value": "5,5 – 6",
@@ -2142,7 +2157,7 @@
     ],
     "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
    },
-   "verified_date": "2026-12-28"
+   "verified_date": "2026-12-30"
   },
   {
    "id": "MIN000032",
@@ -2430,7 +2445,7 @@
     "class": "8",
     "class_name": "Fosfáty, arzenáty a vanadáty",
     "subclass": "8.B",
-    "subclass_name": "",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
     "group_name": "",
     "code": "8.BH.40",
     "status": "partial",
@@ -2677,30 +2692,30 @@
     "class": "8",
     "class_name": "Fosfáty, arzenáty a vanadáty",
     "subclass": "8.B",
-    "subclass_name": "",
-    "group_name": "",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
+    "group_name": "skupina apatitu",
     "code": "8.BN.05",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "formula": {
     "value": "Pb_{5}(AsO_{4})_{3}Cl",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "crystal_system": {
     "value": "hexagonálna",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "hardness": {
     "value": "3,5 – 4",
@@ -2710,7 +2725,7 @@
     ],
     "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
    },
-   "verified_date": "2026-12-28"
+   "verified_date": "2026-12-30"
   },
   {
    "id": "MIN000041",
@@ -2860,7 +2875,7 @@
     "class": "8",
     "class_name": "Fosfáty, arzenáty a vanadáty",
     "subclass": "8.B",
-    "subclass_name": "",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
     "group_name": "",
     "code": "8.BB.30",
     "status": "partial",
@@ -3041,7 +3056,7 @@
     "class": "8",
     "class_name": "Fosfáty, arzenáty a vanadáty",
     "subclass": "8.B",
-    "subclass_name": "",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
     "group_name": "",
     "code": "8.BE.20",
     "status": "partial",
@@ -3988,29 +4003,29 @@
     "class_name": "Prvky (kovy, zliatiny, polokovy a nekovy)",
     "subclass": "1.A",
     "subclass_name": "Kovy a intermetalické zliatiny",
-    "group_name": "",
+    "group_name": "skupina medi",
     "code": "1.AA.05",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "formula": {
     "value": "Au",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "crystal_system": {
     "value": "kubická",
-    "status": "partial",
+    "status": "verified",
     "sources": [
+     "mineralienatlas",
      "webmineral"
-    ],
-    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+    ]
    },
    "hardness": {
     "value": "2,5 – 3",
@@ -4020,12 +4035,12 @@
     ],
     "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
    },
-   "verified_date": "2026-12-28"
+   "verified_date": "2026-12-30"
   },
   {
    "id": "MIN000063",
    "name": "Opal",
-   "type": "mineral",
+   "type": "mineraloid",
    "names": {
     "sk": [
      "Opál"
@@ -4071,7 +4086,14 @@
    },
    "crystal_system": null,
    "hardness": null,
-   "verified_date": "2026-12-28"
+   "verified_date": "2026-12-28",
+   "about": {
+    "value": "Vodnatá beztvará (amorfná) forma oxidu kremičitého. Nemá kryštálovú stavbu, preto sa radí medzi mineraloidy. Strunzova systematika ho napriek tomu vedie pod vlastným kódom.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
   },
   {
    "id": "MIN000064",
@@ -5343,7 +5365,7 @@
   {
    "id": "MIN000094",
    "name": "Moldavite",
-   "type": "glass",
+   "type": "tektite",
    "names": {
     "sk": [
      "Vltavín",
@@ -5411,6 +5433,3215 @@
    "about": {
     "value": "Všeobecný pojem, nie názov minerálu. Ak ide o číry kremeň, vyhľadaj „krištáľ“.",
     "status": "unknown"
+   }
+  },
+  {
+   "id": "MIN000096",
+   "name": "Diamond",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Diamant"
+    ],
+    "cs": [
+     "Diamant"
+    ],
+    "de": [
+     "Diamant"
+    ],
+    "en": [
+     "Diamond"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Boart",
+    "Carbonado"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "1",
+    "class_name": "Prvky (kovy, zliatiny, polokovy a nekovy)",
+    "subclass": "1.C",
+    "subclass_name": "Polokovy a nekovy",
+    "group_name": "skupina diamantu",
+    "code": "1.CB.10",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "note": "Webmineral uvádza kód s písmenom: 1.CB.10a."
+   },
+   "formula": {
+    "value": "C",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "10",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000097",
+   "name": "Zircon",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Zirkón",
+     "Zirkon"
+    ],
+    "cs": [
+     "Zirkon"
+    ],
+    "de": [
+     "Zirkon"
+    ],
+    "en": [
+     "Zircon"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Hyacinth",
+    "Cyrtolite",
+    "Malacon"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina zirkónu",
+    "code": "9.AD.30",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "ZrSiO_{4}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "tetragonálna",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "7,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000098",
+   "name": "Copper",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Meď",
+     "Rýdza meď"
+    ],
+    "cs": [
+     "Měď"
+    ],
+    "de": [
+     "Kupfer"
+    ],
+    "en": [
+     "Copper"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Native copper",
+    "Cuivre"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "1",
+    "class_name": "Prvky (kovy, zliatiny, polokovy a nekovy)",
+    "subclass": "1.A",
+    "subclass_name": "Kovy a intermetalické zliatiny",
+    "group_name": "skupina medi",
+    "code": "1.AA.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Cu",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "2,5 – 3",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000099",
+   "name": "Silver",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Striebro",
+     "Rýdze striebro"
+    ],
+    "cs": [
+     "Stříbro"
+    ],
+    "de": [],
+    "en": [
+     "Silver"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Native silver"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "1",
+    "class_name": "Prvky (kovy, zliatiny, polokovy a nekovy)",
+    "subclass": "1.A",
+    "subclass_name": "Kovy a intermetalické zliatiny",
+    "group_name": "skupina medi",
+    "code": "1.AA.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Ag",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "2,5 – 3",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000100",
+   "name": "Graphite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Grafit",
+     "Tuha"
+    ],
+    "cs": [
+     "Grafit"
+    ],
+    "de": [
+     "Graphit"
+    ],
+    "en": [
+     "Graphite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Black Lead",
+    "Plumbago"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "1",
+    "class_name": "Prvky (kovy, zliatiny, polokovy a nekovy)",
+    "subclass": "1.C",
+    "subclass_name": "Polokovy a nekovy",
+    "group_name": "skupina grafitu",
+    "code": "1.CB.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ],
+    "note": "Webmineral uvádza kód s písmenom: 1.CB.05a."
+   },
+   "formula": {
+    "value": "C",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "hexagonálna",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "1,5 – 2",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000101",
+   "name": "Corundum",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Korund"
+    ],
+    "cs": [
+     "Korund"
+    ],
+    "de": [
+     "Korund"
+    ],
+    "en": [
+     "Corundum"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "4",
+    "class_name": "Oxidy a hydroxidy",
+    "subclass": "4.C",
+    "subclass_name": "Pomer kov : kyslík = 2 : 3, 3 : 5 a podobný",
+    "group_name": "skupina korundu",
+    "code": "4.CB.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Al_{2}O_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "9",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000102",
+   "name": "Rhodochrosite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Rodochrozit"
+    ],
+    "cs": [
+     "Rodochrozit"
+    ],
+    "de": [
+     "Rhodochrosit"
+    ],
+    "en": [
+     "Rhodochrosite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Dialogite",
+    "Manganese spar"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina kalcitu",
+    "code": "5.AB.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "MnCO_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "3",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000103",
+   "name": "Magnesite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Magnezit"
+    ],
+    "cs": [
+     "Magnezit"
+    ],
+    "de": [
+     "Magnesit"
+    ],
+    "en": [
+     "Magnesite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Bitter spar"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina kalcitu",
+    "code": "5.AB.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "MgCO_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "4",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000104",
+   "name": "Smithsonite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Smithsonit"
+    ],
+    "cs": [
+     "Smithsonit"
+    ],
+    "de": [
+     "Smithsonit"
+    ],
+    "en": [
+     "Smithsonite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Zinc spar",
+    "Galmei",
+    "Calamine"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina kalcitu",
+    "code": "5.AB.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "ZnCO_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "4,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000105",
+   "name": "Celestine",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Celestín"
+    ],
+    "cs": [
+     "Celestin"
+    ],
+    "de": [
+     "Coelestin",
+     "Cölestin"
+    ],
+    "en": [
+     "Celestine"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Celestite"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "7",
+    "class_name": "Sulfáty (vrátane chromátov, molybdátov a volfrámanov)",
+    "subclass": "7.A",
+    "subclass_name": "Sulfáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina barytu",
+    "code": "7.AD.35",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "SrSO_{4}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "3 – 3,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000106",
+   "name": "Cerussite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Ceruzit"
+    ],
+    "cs": [
+     "Cerusit"
+    ],
+    "de": [
+     "Cerussit"
+    ],
+    "en": [
+     "Cerussite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "White Lead Ore"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina aragonitu",
+    "code": "5.AB.15",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "PbCO_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "3 – 3,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000107",
+   "name": "Rhodonite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Rodonit"
+    ],
+    "cs": [
+     "Rodonit"
+    ],
+    "de": [
+     "Rhodonit"
+    ],
+    "en": [
+     "Rhodonite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.D",
+    "subclass_name": "Inosilikáty (reťazové a pásové)",
+    "group_name": "skupina rodonitu",
+    "code": "9.DK.05",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "CaMn_{4}Si_{5}O_{15}",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Zdroje sa líšia. Webmineral uvádza všeobecnejší vzorec (Mn,Fe,Mg,Ca)SiO3."
+   },
+   "crystal_system": {
+    "value": "triklinická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "6",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000108",
+   "name": "Kyanite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Kyanit",
+     "Distén"
+    ],
+    "cs": [
+     "Kyanit",
+     "Disten"
+    ],
+    "de": [
+     "Kyanit"
+    ],
+    "en": [
+     "Kyanite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Disthene"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina kyanitu",
+    "code": "9.AF.15",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Al_{2}SiO_{5}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "triklinická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "4 – 7",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000109",
+   "name": "Almandine",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Almandín"
+    ],
+    "cs": [
+     "Almandin"
+    ],
+    "de": [
+     "Almandin"
+    ],
+    "en": [
+     "Almandine"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Almandite"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina granátu",
+    "code": "9.AD.25",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Fe^{2+}_{3}Al_{2}(SiO_{4})_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "7 – 8",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000110",
+   "name": "Pyrope",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Pyrop",
+     "Český granát"
+    ],
+    "cs": [
+     "Pyrop"
+    ],
+    "de": [
+     "Pyrop"
+    ],
+    "en": [
+     "Pyrope"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina granátu",
+    "code": "9.AD.25",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Mg_{3}Al_{2}(SiO_{4})_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "7,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000111",
+   "name": "Grossular",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Grosulár",
+     "Grossular"
+    ],
+    "cs": [],
+    "de": [
+     "Grossular"
+    ],
+    "en": [
+     "Grossular"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [
+    "Grossularite"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina granátu",
+    "code": "9.AD.25",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Ca_{3}Al_{2}(SiO_{4})_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "6,5 – 7,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000112",
+   "name": "Andradite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Andradit"
+    ],
+    "cs": [
+     "Andradit"
+    ],
+    "de": [
+     "Andradit"
+    ],
+    "en": [
+     "Andradite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina granátu",
+    "code": "9.AD.25",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Ca_{3}Fe^{3+}_{2}(SiO_{4})_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "6,5 – 7",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000113",
+   "name": "Spessartine",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Spessartín"
+    ],
+    "cs": [
+     "Spessartin"
+    ],
+    "de": [
+     "Spessartin"
+    ],
+    "en": [
+     "Spessartine"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [
+    "Spessartite"
+   ],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina granátu",
+    "code": "9.AD.25",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "formula": {
+    "value": "Mn^{2+}_{3}Al_{2}(SiO_{4})_{3}",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "crystal_system": {
+    "value": "kubická",
+    "status": "verified",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   },
+   "hardness": {
+    "value": "6,5 – 7,5",
+    "status": "partial",
+    "sources": [
+     "webmineral"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000114",
+   "name": "Andalusite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Andaluzit"
+    ],
+    "cs": [
+     "Andalusit"
+    ],
+    "de": [
+     "Andalusit"
+    ],
+    "en": [
+     "Andalusite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.A",
+    "subclass_name": "Nezosilikáty (ostrovčekové)",
+    "group_name": "skupina andaluzitu",
+    "code": "9.AF.10",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Al_{2}SiO_{5}",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000115",
+   "name": "Anglesite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Anglesit"
+    ],
+    "cs": [],
+    "de": [
+     "Anglesit"
+    ],
+    "en": [
+     "Anglesite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "7",
+    "class_name": "Sulfáty (vrátane chromátov, molybdátov a volfrámanov)",
+    "subclass": "7.A",
+    "subclass_name": "Sulfáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina barytu",
+    "code": "7.AD.35",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "PbSO_{4}",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000116",
+   "name": "Strontianite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Strontianit"
+    ],
+    "cs": [
+     "Stroncianit"
+    ],
+    "de": [
+     "Strontianit"
+    ],
+    "en": [
+     "Strontianite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina aragonitu",
+    "code": "5.AB.15",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "SrCO_{3}",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000117",
+   "name": "Witherite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Witherit"
+    ],
+    "cs": [],
+    "de": [
+     "Witherit"
+    ],
+    "en": [
+     "Witherite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "5",
+    "class_name": "Karbonáty a nitráty",
+    "subclass": "5.A",
+    "subclass_name": "Karbonáty bez ďalších aniónov, bez vody",
+    "group_name": "skupina aragonitu",
+    "code": "5.AB.15",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "BaCO_{3}",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000118",
+   "name": "Ilmenite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Ilmenit"
+    ],
+    "cs": [
+     "Ilmenit"
+    ],
+    "de": [
+     "Ilmenit"
+    ],
+    "en": [
+     "Ilmenite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "4",
+    "class_name": "Oxidy a hydroxidy",
+    "subclass": "4.C",
+    "subclass_name": "Pomer kov : kyslík = 2 : 3, 3 : 5 a podobný",
+    "group_name": "skupina korundu",
+    "code": "4.CB.05",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Fe^{2+}TiO_{3}",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "trigonálna",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000119",
+   "name": "Fluorapatite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Fluorapatit"
+    ],
+    "cs": [],
+    "de": [
+     "Fluorapatit"
+    ],
+    "en": [
+     "Fluorapatite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "8",
+    "class_name": "Fosfáty, arzenáty a vanadáty",
+    "subclass": "8.B",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
+    "group_name": "skupina apatitu",
+    "code": "8.BN.05",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Ca_{5}(PO_{4})_{3}F",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "hexagonálna",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000120",
+   "name": "Pyromorphite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Pyromorfit"
+    ],
+    "cs": [
+     "Pyromorfit"
+    ],
+    "de": [
+     "Pyromorphit"
+    ],
+    "en": [
+     "Pyromorphite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "8",
+    "class_name": "Fosfáty, arzenáty a vanadáty",
+    "subclass": "8.B",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
+    "group_name": "skupina apatitu",
+    "code": "8.BN.05",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Pb_{5}(PO_{4})_{3}Cl",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "hexagonálna",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000121",
+   "name": "Vanadinite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Vanadinit"
+    ],
+    "cs": [],
+    "de": [
+     "Vanadinit"
+    ],
+    "en": [
+     "Vanadinite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "8",
+    "class_name": "Fosfáty, arzenáty a vanadáty",
+    "subclass": "8.B",
+    "subclass_name": "Fosfáty a príbuzné s ďalšími aniónmi, bez vody",
+    "group_name": "skupina apatitu",
+    "code": "8.BN.05",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Pb_{5}(VO_{4})_{3}Cl",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "hexagonálna",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000122",
+   "name": "Erythrite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Erytrit",
+     "Erytrín"
+    ],
+    "cs": [
+     "Erytrín"
+    ],
+    "de": [
+     "Erythrin"
+    ],
+    "en": [
+     "Erythrite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "8",
+    "class_name": "Fosfáty, arzenáty a vanadáty",
+    "subclass": "8.C",
+    "subclass_name": "Fosfáty bez ďalších aniónov, s vodou",
+    "group_name": "skupina vivianitu",
+    "code": "8.CE.40",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Co_{3}(AsO_{4})_{2}·8H_{2}O",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000123",
+   "name": "Annabergite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Annabergit"
+    ],
+    "cs": [],
+    "de": [
+     "Annabergit"
+    ],
+    "en": [
+     "Annabergite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "8",
+    "class_name": "Fosfáty, arzenáty a vanadáty",
+    "subclass": "8.C",
+    "subclass_name": "Fosfáty bez ďalších aniónov, s vodou",
+    "group_name": "skupina vivianitu",
+    "code": "8.CE.40",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Ni^{2+}_{3}(AsO_{4})_{2}·8H_{2}O",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000124",
+   "name": "Montmorillonite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Montmorillonit"
+    ],
+    "cs": [
+     "Montmorillonit"
+    ],
+    "de": [
+     "Montmorillonit"
+    ],
+    "en": [
+     "Montmorillonite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.E",
+    "subclass_name": "Fylosilikáty (vrstevnaté silikáty)",
+    "group_name": "skupina montmorillonitu",
+    "code": "9.EC.40",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "(Na,Ca)_{0,3}(Al,Mg)_{2}Si_{4}O_{10}(OH)_{2}·nH_{2}O",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000125",
+   "name": "Sepiolite",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Sépiolit",
+     "Sepiolit"
+    ],
+    "cs": [
+     "Sepiolit"
+    ],
+    "de": [
+     "Sepiolith"
+    ],
+    "en": [
+     "Sepiolite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.E",
+    "subclass_name": "Fylosilikáty (vrstevnaté silikáty)",
+    "group_name": "skupina sepiolitu",
+    "code": "9.EE.25",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Mg_{4}Si_{6}O_{15}(OH)_{2}·6H_{2}O",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "rombická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000126",
+   "name": "Harmotome",
+   "type": "mineral",
+   "names": {
+    "sk": [
+     "Harmotóm"
+    ],
+    "cs": [],
+    "de": [
+     "Harmotom"
+    ],
+    "en": [
+     "Harmotome"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": {
+    "edition": "Strunz, 9. vydanie",
+    "class": "9",
+    "class_name": "Silikáty a germanáty",
+    "subclass": "9.G",
+    "subclass_name": "Tektosilikáty so zeolitovou vodou (zeolity)",
+    "group_name": "",
+    "code": "9.GC.10",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "formula": {
+    "value": "Ba_{2}(Na,K,Ca_{0,5})(Si_{11}Al_{5})O_{32}·12H_{2}O",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "crystal_system": {
+    "value": "monoklinická",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas"
+    ],
+    "note": "Potvrdené zatiaľ iba jedným odborným zdrojom."
+   },
+   "hardness": null,
+   "verified_date": "2026-12-30"
+  },
+  {
+   "id": "MIN000127",
+   "name": "Ruby",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Rubín"
+    ],
+    "cs": [
+     "Rubín"
+    ],
+    "de": [
+     "Rubin"
+    ],
+    "en": [
+     "Ruby"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000101",
+   "about": {
+    "value": "Červená odroda korundu.",
+    "status": "partial",
+    "sources": [
+     "webmineral",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000128",
+   "name": "Sapphire",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Zafír"
+    ],
+    "cs": [
+     "Safír"
+    ],
+    "de": [
+     "Saphir"
+    ],
+    "en": [
+     "Sapphire"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000101",
+   "about": {
+    "value": "Drahokamová odroda korundu, najčastejšie modrá.",
+    "status": "partial",
+    "sources": [
+     "webmineral",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000129",
+   "name": "Leucosapphire",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Leukozafír"
+    ],
+    "cs": [],
+    "de": [],
+    "en": [
+     "Leucosapphire"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000101",
+   "about": {
+    "value": "Bezfarebná odroda korundu.",
+    "status": "partial",
+    "sources": [
+     "webmineral",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000130",
+   "name": "Emerald",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Smaragd"
+    ],
+    "cs": [
+     "Smaragd"
+    ],
+    "de": [
+     "Smaragd"
+    ],
+    "en": [
+     "Emerald"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000064",
+   "about": {
+    "value": "Zelená odroda berylu, sfarbená stopami chrómu alebo vanádu.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000131",
+   "name": "Morganite",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Morganit"
+    ],
+    "cs": [
+     "Morganit"
+    ],
+    "de": [],
+    "en": [
+     "Morganite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000064",
+   "about": {
+    "value": "Odroda berylu.",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000132",
+   "name": "Hessonite",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Hessonit"
+    ],
+    "cs": [],
+    "de": [],
+    "en": [
+     "Hessonite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000111",
+   "about": {
+    "value": "Odroda grosuláru.",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000133",
+   "name": "Melanite",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Melanit"
+    ],
+    "cs": [
+     "Melanit"
+    ],
+    "de": [],
+    "en": [
+     "Melanite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000112",
+   "about": {
+    "value": "Čierna odroda andraditu.",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas",
+     "webmineral"
+    ]
+   }
+  },
+  {
+   "id": "MIN000134",
+   "name": "Demantoid",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Demantoid",
+     "Diamantoid"
+    ],
+    "cs": [
+     "Démantoid"
+    ],
+    "de": [],
+    "en": [
+     "Demantoid"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000112",
+   "about": {
+    "value": "Zelená odroda andraditu.",
+    "status": "partial",
+    "sources": [
+     "webmineral",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000135",
+   "name": "Topazolite",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Topazolit"
+    ],
+    "cs": [
+     "Topazolit"
+    ],
+    "de": [],
+    "en": [
+     "Topazolite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000112",
+   "about": {
+    "value": "Žltá odroda andraditu.",
+    "status": "partial",
+    "sources": [
+     "webmineral",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000136",
+   "name": "Electrum",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Elektrum"
+    ],
+    "cs": [
+     "Elektrum"
+    ],
+    "de": [],
+    "en": [
+     "Electrum"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000062",
+   "about": {
+    "value": "Prírodná zliatina zlata a striebra, vedená ako odroda zlata.",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000137",
+   "name": "Amethyst",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Ametyst"
+    ],
+    "cs": [
+     "Ametyst"
+    ],
+    "de": [
+     "Amethyst"
+    ],
+    "en": [
+     "Amethyst"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000002",
+   "about": {
+    "value": "Fialová odroda kremeňa.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000138",
+   "name": "Citrine",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Citrín"
+    ],
+    "cs": [
+     "Citrín"
+    ],
+    "de": [
+     "Citrin"
+    ],
+    "en": [
+     "Citrine"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000002",
+   "about": {
+    "value": "Priehľadná žltá odroda kremeňa.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000139",
+   "name": "Rose quartz",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Ruženín"
+    ],
+    "cs": [
+     "Růženín"
+    ],
+    "de": [
+     "Rosenquarz"
+    ],
+    "en": [
+     "Rose quartz"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000002",
+   "about": {
+    "value": "Ružová priesvitná odroda kremeňa.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000140",
+   "name": "Jasper",
+   "type": "variety",
+   "names": {
+    "sk": [
+     "Jaspis"
+    ],
+    "cs": [
+     "Jaspis"
+    ],
+    "de": [
+     "Jaspis"
+    ],
+    "en": [
+     "Jasper"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "parent_id": "MIN000002",
+   "about": {
+    "value": "Nepriehľadná farebná odroda chalcedónu, teda mikrokryštalického kremeňa.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000141",
+   "name": "Garnet",
+   "type": "group",
+   "names": {
+    "sk": [
+     "Granát",
+     "Skupina granátu"
+    ],
+    "cs": [
+     "Granát"
+    ],
+    "de": [
+     "Granatgruppe",
+     "Granat"
+    ],
+    "en": [
+     "Garnet"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Skupina príbuzných minerálov. V databáze sú z nej almandín, pyrop, spessartín, grosulár, andradit a uvarovit. Presný minerál treba určiť samostatne.",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas",
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000142",
+   "name": "Apatite",
+   "type": "group",
+   "names": {
+    "sk": [
+     "Apatit"
+    ],
+    "cs": [
+     "Apatit"
+    ],
+    "de": [
+     "Apatit"
+    ],
+    "en": [
+     "Apatite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Skupina príbuzných minerálov, najbežnejší je fluorapatit. Presný minerál treba určiť samostatne.",
+    "status": "partial",
+    "sources": [
+     "mineralienatlas",
+     "wikipedia"
+    ],
+    "note": "Údaj o najbežnejšom mineráli zatiaľ nemá vlastný zdroj."
+   }
+  },
+  {
+   "id": "MIN000143",
+   "name": "Amber",
+   "type": "mineraloid",
+   "names": {
+    "sk": [
+     "Jantár"
+    ],
+    "cs": [
+     "Jantar"
+    ],
+    "de": [
+     "Bernstein"
+    ],
+    "en": [
+     "Amber"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Skamenená živica stromov. Organická látka bez kryštálovej stavby.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000144",
+   "name": "Jet",
+   "type": "mineraloid",
+   "names": {
+    "sk": [
+     "Gagát"
+    ],
+    "cs": [
+     "Gagát"
+    ],
+    "de": [
+     "Gagat"
+    ],
+    "en": [
+     "Jet"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Druh lignitu, teda uhlia, používaný ako ozdobný kameň.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000145",
+   "name": "Limonite",
+   "type": "mixture",
+   "names": {
+    "sk": [
+     "Limonit",
+     "Hnedeľ"
+    ],
+    "cs": [
+     "Limonit",
+     "Hnědel"
+    ],
+    "de": [
+     "Limonit"
+    ],
+    "en": [
+     "Limonite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Zmes vodnatých oxidov a hydroxidov železa s premenlivým zložením.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000146",
+   "name": "Tektite",
+   "type": "tektite",
+   "names": {
+    "sk": [
+     "Tektit"
+    ],
+    "cs": [
+     "Tektit"
+    ],
+    "de": [
+     "Tektit"
+    ],
+    "en": [
+     "Tektite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Prírodné sklo, ktoré vzniklo roztavením pozemských hornín pri dopade meteoritu. Všeobecný názov; k jednotlivým druhom patrí napríklad vltavín, australit alebo indočínit.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000147",
+   "name": "Billitonite",
+   "type": "tektite",
+   "names": {
+    "sk": [
+     "Billitonit"
+    ],
+    "cs": [],
+    "de": [],
+    "en": [
+     "Billitonite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [
+    "Bilitonit",
+    "Bilitonite",
+    "Batu satam",
+    "Batusatam"
+   ],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Tektit z indonézskeho ostrova Belitung (staršie Billiton). Miestny názov je batu satam.",
+    "status": "verified",
+    "sources": [
+     "gemdat",
+     "harbowo2021"
+    ]
+   },
+   "source_names": {
+    "gemdat": "43275"
+   },
+   "mindat_id": "43275"
+  },
+  {
+   "id": "MIN000148",
+   "name": "Australite",
+   "type": "tektite",
+   "names": {
+    "sk": [
+     "Australit"
+    ],
+    "cs": [
+     "Australit"
+    ],
+    "de": [],
+    "en": [
+     "Australite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Tektit nájdený v Austrálii, väčšinou tmavý až čierny.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000149",
+   "name": "Indochinite",
+   "type": "tektite",
+   "names": {
+    "sk": [
+     "Indočínit"
+    ],
+    "cs": [
+     "Indočínit"
+    ],
+    "de": [
+     "Indochinit"
+    ],
+    "en": [
+     "Indochinite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Tektit z oblasti Vietnamu, Kambodže a Laosu, zvyčajne čierny.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000150",
+   "name": "Fulgurite",
+   "type": "glass",
+   "names": {
+    "sk": [
+     "Fulgurit"
+    ],
+    "cs": [
+     "Fulgurit",
+     "Bleskovec"
+    ],
+    "de": [
+     "Fulgurit",
+     "Blitzröhre"
+    ],
+    "en": [
+     "Fulgurite"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Rúrky alebo hrudky spečeného až skleného materiálu, ktoré vznikajú pri údere blesku do piesku, pôdy alebo horniny.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000151",
+   "name": "Libyan desert glass",
+   "type": "glass",
+   "names": {
+    "sk": [
+     "Líbyjské púštne sklo"
+    ],
+    "cs": [],
+    "de": [
+     "Libysches Wüstenglas"
+    ],
+    "en": [
+     "Libyan desert glass"
+    ]
+   },
+   "names_info": {
+    "status": "unverified",
+    "sources": [
+     "wikipedia"
+    ],
+    "note": "Slovenský názov zatiaľ nemá vlastný zdroj."
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Prírodné sklo z východnej Sahary, vzniklo pri dopade telesa z vesmíru. Tvorí ho najmä lechatelierit.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000152",
+   "name": "Clay",
+   "type": "earth",
+   "names": {
+    "sk": [
+     "Íl"
+    ],
+    "cs": [
+     "Jíl"
+    ],
+    "de": [
+     "Ton"
+    ],
+    "en": [
+     "Clay"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Jemnozrnná zemina s obsahom ílových minerálov.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000153",
+   "name": "Bentonite",
+   "type": "earth",
+   "names": {
+    "sk": [
+     "Bentonit"
+    ],
+    "cs": [
+     "Bentonit"
+    ],
+    "de": [
+     "Bentonit"
+    ],
+    "en": [
+     "Bentonite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Napučiavajúci íl, tvorený prevažne montmorillonitom.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000154",
+   "name": "Loess",
+   "type": "earth",
+   "names": {
+    "sk": [
+     "Spraš"
+    ],
+    "cs": [
+     "Spraš"
+    ],
+    "de": [
+     "Löss"
+    ],
+    "en": [
+     "Loess"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Usadenina z jemného prachu, ktorý navial vietor.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000155",
+   "name": "Laterite",
+   "type": "earth",
+   "names": {
+    "sk": [
+     "Laterit"
+    ],
+    "cs": [
+     "Laterit"
+    ],
+    "de": [
+     "Laterit"
+    ],
+    "en": [
+     "Laterite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Zemina bohatá na železo a hliník, vzniká zvetrávaním v horúcom a vlhkom podnebí.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000156",
+   "name": "Ochre",
+   "type": "earth",
+   "names": {
+    "sk": [
+     "Oker"
+    ],
+    "cs": [
+     "Okr"
+    ],
+    "de": [
+     "Ocker"
+    ],
+    "en": [
+     "Ochre"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Prírodná hlinitá farba, zmes oxidu železitého, ílu a piesku.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000157",
+   "name": "Diatomite",
+   "type": "rock",
+   "names": {
+    "sk": [
+     "Diatomit",
+     "Kremelina"
+    ],
+    "cs": [
+     "Křemelina",
+     "Diatomit",
+     "Rozsivková zemina"
+    ],
+    "de": [
+     "Kieselgur"
+    ],
+    "en": [
+     "Diatomite"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [
+    "Diatomaceous earth"
+   ],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Mäkká kremičitá usadená hornina.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   }
+  },
+  {
+   "id": "MIN000158",
+   "name": "Pumice",
+   "type": "rock",
+   "names": {
+    "sk": [
+     "Pemza"
+    ],
+    "cs": [
+     "Pemza"
+    ],
+    "de": [
+     "Bims"
+    ],
+    "en": [
+     "Pumice"
+    ]
+   },
+   "names_info": {
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
+   },
+   "synonyms": [],
+   "strunz": null,
+   "formula": null,
+   "crystal_system": null,
+   "hardness": null,
+   "verified_date": "2026-12-30",
+   "about": {
+    "value": "Pórovitá sopečná hornina, tvorená prevažne sopečným sklom.",
+    "status": "partial",
+    "sources": [
+     "wikipedia"
+    ]
    }
   }
  ]

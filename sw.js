@@ -1,7 +1,7 @@
 // Pri každej zmene súborov aplikácie zvýš číslo verzie.
 // Používateľská zbierka je v localStorage, fotografie v IndexedDB a tento súbor sa ich nedotýka.
 const PREFIX = "mineralclass-";
-const CACHE = PREFIX + "v7";
+const CACHE = PREFIX + "v8";
 
 const CORE = [
   "./",

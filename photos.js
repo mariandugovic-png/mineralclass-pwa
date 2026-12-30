@@ -1,6 +1,6 @@
 "use strict";
 
-/* MineralClass 1.4.0 – fotografie vzoriek
+/* MineralClass 1.4.1 – fotografie vzoriek
    Všetko ostáva v zariadení (IndexedDB). Tento súbor nič neposiela na internet.
 
    photos    údaje o fotografii: id, recordUid (ID vzorky), fileName, description,
